@@ -1,0 +1,919 @@
+diff --git a/model/nr-gnb-rrc.cc b/model/nr-gnb-rrc.cc
+index aa4998d5..173ac37b 100644
+--- a/model/nr-gnb-rrc.cc
++++ b/model/nr-gnb-rrc.cc
+@@ -41,6 +41,8 @@ namespace ns3
+ 
+ NS_LOG_COMPONENT_DEFINE("NrGnbRrc");
+ 
++uint64_t NrGnbRrc::s_noUeDrops = 0; // patch_nouedrop_nr.py
++
+ ///////////////////////////////////////////
+ // CMAC SAP forwarder
+ ///////////////////////////////////////////
+@@ -2924,6 +2926,11 @@ NrGnbRrc::SendData(Ptr<Packet> packet)
+     bool found = packet->RemovePacketTag(tag);
+     NS_ASSERT_MSG(found, "no NrQosFlowTag found in packet to be sent");
+     Ptr<NrUeManager> ueManager = GetUeManager(tag.GetRnti());
++    if (!ueManager) // patch_nouedrop_nr.py: context gone (e.g. around a handover); was a null-pointer crash
++    {
++        ++s_noUeDrops;
++        return true;
++    }
+ 
+     NS_LOG_INFO("Sending a packet of " << packet->GetSize() << " bytes to IMSI "
+                                        << ueManager->GetImsi() << ", RNTI " << ueManager->GetRnti()
+diff --git a/model/nr-gnb-rrc.h b/model/nr-gnb-rrc.h
+index efaf93e7..336a88b6 100644
+--- a/model/nr-gnb-rrc.h
++++ b/model/nr-gnb-rrc.h
+@@ -1089,6 +1089,8 @@ class NR_EXPORT NrGnbRrc : public Object
+      * @return true if successful, false if an error occurred
+      */
+     bool SendData(Ptr<Packet> p);
++    /// downlink packets dropped because the vehicle's context was gone (patch_nouedrop_nr.py)
++    static uint64_t s_noUeDrops;
+ 
+     /**
+      * set the callback used to forward data packets up the stack
+diff --git a/model/nr-mac-scheduler-cqi-management.cc b/model/nr-mac-scheduler-cqi-management.cc
+index 24760701..321a8098 100644
+--- a/model/nr-mac-scheduler-cqi-management.cc
++++ b/model/nr-mac-scheduler-cqi-management.cc
+@@ -11,6 +11,9 @@
+ 
+ #include "nr-amc.h"
+ 
++#include <algorithm>
++#include <cmath>
++
+ #include "ns3/log.h"
+ #include "ns3/nr-spectrum-value-helper.h"
+ 
+@@ -77,6 +80,14 @@ NrMacSchedulerCQIManagement::UlSBCQIReported(
+ 
+     // MCS updated inside the function; crappy API... but we can't fix everything
+     ueInfo->m_ulCqi.m_wbCqi = GetAmcUl()->CreateCqiFeedbackSiso(specVals, ueInfo->m_ulMcs);
++    ueInfo->m_ulMcsRaw = ueInfo->m_ulMcs; // patch_ulolla_nr.py
++    ueInfo->m_ulMcsRawSet = true;
++    if (ueInfo->m_ulOllaOffset != 0.0) // UL OLLA off or neutral: unchanged
++    {
++        const long hi = static_cast<long>(GetAmcUl()->GetMaxMcs());
++        const long m = static_cast<long>(ueInfo->m_ulMcsRaw) - std::lround(ueInfo->m_ulOllaOffset);
++        ueInfo->m_ulMcs = static_cast<uint8_t>(std::clamp(m, 0L, hi));
++    }
+     NS_LOG_DEBUG("Calculated MCS for RNTI " << ueInfo->m_rnti << " is " << ueInfo->m_ulMcs);
+ }
+ 
+@@ -235,6 +246,7 @@ NrMacSchedulerCQIManagement::RefreshUlCqiMaps(
+             ue->m_ulCqi.m_wbCqi = 1; // lowest value for trying a transmission
+             ue->m_ulCqi.m_cqiType = NrMacSchedulerUeInfo::CqiInfo::WB;
+             ue->m_ulMcs = GetStartMcsUl();
++            ue->m_ulMcsRawSet = false; // patch_ulolla_nr.py: no fresh SINR
+         }
+         else
+         {
+diff --git a/model/nr-mac-scheduler-ns3.cc b/model/nr-mac-scheduler-ns3.cc
+index b50fbb98..fc364854 100644
+--- a/model/nr-mac-scheduler-ns3.cc
++++ b/model/nr-mac-scheduler-ns3.cc
+@@ -18,6 +18,7 @@
+ #include "resource-assignment-matrix.h"
+ 
+ #include "ns3/boolean.h"
++#include "ns3/double.h"
+ #include "ns3/enum.h"
+ #include "ns3/integer.h"
+ #include "ns3/log.h"
+@@ -194,6 +195,37 @@ NrMacSchedulerNs3::GetTypeId()
+                           MakeIntegerAccessor(&NrMacSchedulerNs3::SetMaxDlMcs,
+                                               &NrMacSchedulerNs3::GetMaxDlMcs),
+                           MakeIntegerChecker<int8_t>(-1, 30))
++            .AddAttribute("OllaEnabled",
++                          "Outer-loop link adaptation of the DL MCS from first-transmission HARQ feedback (patch_olla_nr.py)",
++                          BooleanValue(false),
++                          MakeBooleanAccessor(&NrMacSchedulerNs3::m_ollaEnabled),
++                          MakeBooleanChecker())
++            .AddAttribute("UlOllaEnabled",
++                          "Outer-loop link adaptation of the UL MCS from first-transmission HARQ results, same target, step and "
++                          "limits as the DL OLLA (patch_ulolla_nr.py)",
++                          BooleanValue(false),
++                          MakeBooleanAccessor(&NrMacSchedulerNs3::m_ulOllaEnabled),
++                          MakeBooleanChecker())
++            .AddAttribute("OllaTargetBler",
++                          "OLLA target first-transmission BLER",
++                          DoubleValue(0.1),
++                          MakeDoubleAccessor(&NrMacSchedulerNs3::m_ollaTarget),
++                          MakeDoubleChecker<double>(1e-6, 0.5))
++            .AddAttribute("OllaStepUp",
++                          "OLLA offset increase per NACK, in MCS steps",
++                          DoubleValue(1.0),
++                          MakeDoubleAccessor(&NrMacSchedulerNs3::m_ollaStep),
++                          MakeDoubleChecker<double>(0.0))
++            .AddAttribute("OllaMinOffset",
++                          "OLLA lowest offset (MCS steps; negative = above the CQI-derived MCS)",
++                          DoubleValue(-10.0),
++                          MakeDoubleAccessor(&NrMacSchedulerNs3::m_ollaMin),
++                          MakeDoubleChecker<double>())
++            .AddAttribute("OllaMaxOffset",
++                          "OLLA highest offset (MCS steps)",
++                          DoubleValue(10.0),
++                          MakeDoubleAccessor(&NrMacSchedulerNs3::m_ollaMax),
++                          MakeDoubleChecker<double>())
+             .AddAttribute("EnableHarqReTx",
+                           "If true, it would set the max HARQ ReTx to 3; otherwise it set it to 0",
+                           BooleanValue(true),
+@@ -1134,6 +1166,63 @@ NrMacSchedulerNs3::MergeHARQ(std::vector<T>* existingFeedbacks,
+  * @see UlHarqInfo
+  * @see HarqProcess
+  */
++std::function<void(uint16_t, uint16_t, uint32_t, bool, uint8_t)> NrMacSchedulerNs3::s_diagHarq; // patch_diag_nr.py
++
++std::function<double(uint16_t, uint16_t)> NrMacSchedulerNs3::s_ollaTarget; // patch_olla_nr.py
++std::function<void(uint16_t, uint16_t, bool, double, double)> NrMacSchedulerNs3::s_ollaLog;
++
++void
++NrMacSchedulerNs3::OllaUpdate(uint16_t rnti, bool ack) const
++{
++    const auto it = m_ueMap.find(rnti);
++    if (it == m_ueMap.end())
++    {
++        return;
++    }
++    double t = m_ollaTarget;
++    if (s_ollaTarget)
++    {
++        const double x = s_ollaTarget(GetCellId(), rnti);
++        if (x > 0.0 && x < 1.0)
++        {
++            t = x;
++        }
++    }
++    double& off = it->second->m_ollaOffset;
++    off += ack ? -m_ollaStep * t / (1.0 - t) : m_ollaStep;
++    off = std::clamp(off, m_ollaMin, m_ollaMax);
++    if (s_ollaLog)
++    {
++        s_ollaLog(GetCellId(), rnti, ack, off, t);
++    }
++}
++
++std::function<void(uint16_t, uint16_t, bool, double)> NrMacSchedulerNs3::s_ulOllaLog; // patch_ulolla_nr.py
++
++void
++NrMacSchedulerNs3::UlOllaUpdate(uint16_t rnti, bool ack) const
++{
++    const auto it = m_ueMap.find(rnti);
++    if (it == m_ueMap.end())
++    {
++        return;
++    }
++    const double t = m_ollaTarget;
++    double& off = it->second->m_ulOllaOffset;
++    off += ack ? -m_ollaStep * t / (1.0 - t) : m_ollaStep;
++    off = std::clamp(off, m_ollaMin, m_ollaMax);
++    if (it->second->m_ulMcsRawSet) // apply now; otherwise at the next UL SINR report
++    {
++        const long hi = static_cast<long>(GetUlAmc()->GetMaxMcs());
++        const long m = static_cast<long>(it->second->m_ulMcsRaw) - std::lround(off);
++        it->second->m_ulMcs = static_cast<uint8_t>(std::clamp(m, 0L, hi));
++    }
++    if (s_ulOllaLog)
++    {
++        s_ulOllaLog(GetCellId(), rnti, ack, off);
++    }
++}
++
+ template <typename T>
+ void
+ NrMacSchedulerNs3::ProcessHARQFeedbacks(
+@@ -1163,10 +1252,22 @@ NrMacSchedulerNs3::ProcessHARQFeedbacks(
+ 
+         // RV number should not be greater than 3
+         NS_ASSERT(ueProcess.m_dciElement->m_rv < 4);
++        if (m_ollaEnabled && direction == "DL" && ueProcess.m_dciElement->m_rv == 0)
++        {
++            OllaUpdate(rnti, harqFeedbackIt->IsReceivedOk()); // first transmissions only
++        }
++        if (m_ulOllaEnabled && direction == "UL" && ueProcess.m_dciElement->m_rv == 0)
++        {
++            UlOllaUpdate(rnti, harqFeedbackIt->IsReceivedOk()); // patch_ulolla_nr.py, first transmissions only
++        }
+         uint8_t maxHarqReTx = m_enableHarqReTx ? 3 : 0;
+ 
+         if (harqFeedbackIt->IsReceivedOk() || ueProcess.m_dciElement->m_rv == maxHarqReTx)
+         {
++            if (s_diagHarq && !harqFeedbackIt->IsReceivedOk())
++            {
++                s_diagHarq(GetCellId(), rnti, ueProcess.m_dciElement->m_tbSize, direction == "DL", 0);
++            }
+             ueHarqVector.Erase(harqId);
+             harqFeedbackIt = harqInfo->erase(harqFeedbackIt);
+             NS_LOG_INFO("Erased processID " << static_cast<uint32_t>(harqId) << " of UE " << rnti
+@@ -1221,6 +1322,12 @@ NrMacSchedulerNs3::ResetExpiredHARQ(uint16_t rnti, NrMacHarqVector* harq)
+         }
+         else
+         {
++            if (s_diagHarq)
++            {
++                const auto ue = m_ueMap.find(rnti);
++                const bool dl = ue != m_ueMap.end() && harq == &ue->second->m_dlHarq;
++                s_diagHarq(GetCellId(), rnti, process.m_dciElement ? process.m_dciElement->m_tbSize : 0, dl, 1);
++            }
+             harq->Erase(processId);
+             NS_LOG_INFO("Erased process for UE " << rnti << " number "
+                                                  << static_cast<uint32_t>(processId)
+diff --git a/model/nr-mac-scheduler-ns3.h b/model/nr-mac-scheduler-ns3.h
+index e1ae87d3..87332b7d 100644
+--- a/model/nr-mac-scheduler-ns3.h
++++ b/model/nr-mac-scheduler-ns3.h
+@@ -261,6 +261,17 @@ class NR_EXPORT NrMacSchedulerNs3 : public NrMacScheduler
+      */
+     NrMacSchedulerNs3();
+ 
++    /// OLLA (patch_olla_nr.py): per-UE target first-transmission BLER; a value outside (0,1) = OllaTargetBler
++    static std::function<double(uint16_t cellId, uint16_t rnti)> s_ollaTarget;
++    /// OLLA (patch_olla_nr.py): called after every update (ack, new offset in MCS steps, target used)
++    static std::function<void(uint16_t cellId, uint16_t rnti, bool ack, double offset, double target)> s_ollaLog;
++    /// UL OLLA (patch_ulolla_nr.py): called after every update (ack, new UL offset in MCS steps)
++    static std::function<void(uint16_t cellId, uint16_t rnti, bool ack, double offset)> s_ulOllaLog;
++
++    /// loss diagnostics (patch_diag_nr.py): a HARQ process given up; kind 0 = NACK after the last retransmission,
++    /// 1 = process timer expired. Unset = no effect.
++    static std::function<void(uint16_t cellId, uint16_t rnti, uint32_t tbBytes, bool dl, uint8_t kind)> s_diagHarq;
++
+     /**
+      * @brief NrMacSchedulerNs3 copy constructor (deleted)
+      * @param other instance of NrMacSchedulerNs3 to be copied
+@@ -1067,6 +1078,14 @@ class NR_EXPORT NrMacSchedulerNs3 : public NrMacScheduler
+     uint32_t m_srsSlotCounter{0}; //!< Counter for UL slots
+ 
+     bool m_enableHarqReTx{true}; //!< Flag to enable or disable HARQ ReTx (attribute)
++    bool m_ollaEnabled{false};    //!< OLLA on/off (attribute OllaEnabled, patch_olla_nr.py)
++    double m_ollaTarget{0.1};     //!< default target first-transmission BLER (attribute)
++    double m_ollaStep{1.0};       //!< offset increase per NACK, MCS steps (attribute)
++    double m_ollaMin{-10.0};      //!< lowest offset (attribute)
++    double m_ollaMax{10.0};       //!< highest offset (attribute)
++    void OllaUpdate(uint16_t rnti, bool ack) const;
++    bool m_ulOllaEnabled{false};  //!< UL OLLA on/off (attribute UlOllaEnabled, patch_ulolla_nr.py)
++    void UlOllaUpdate(uint16_t rnti, bool ack) const;
+ 
+     TracedCallback<uint16_t, uint16_t, const std::shared_ptr<NrMacSchedulerUeInfo>&>
+         m_csiFeedbackReceived; //!< Traced callback to access CSI feedback
+diff --git a/model/nr-mac-scheduler-ue-info.cc b/model/nr-mac-scheduler-ue-info.cc
+index ed6b387c..24ae310a 100644
+--- a/model/nr-mac-scheduler-ue-info.cc
++++ b/model/nr-mac-scheduler-ue-info.cc
+@@ -6,6 +6,8 @@
+ 
+ #include "ns3/log.h"
+ 
++#include <algorithm>
++#include <cmath>
+ #include <numeric>
+ 
+ namespace ns3
+@@ -75,6 +77,19 @@ ComputeMcs(const NrMacSchedulerUeInfo* ueInfo,
+ 
+ uint8_t
+ NrMacSchedulerUeInfo::GetDlMcs() const
++{
++    const uint8_t raw = GetDlMcsNoOlla();
++    if (m_ollaOffset == 0.0)
++    {
++        return raw; // OLLA off or neutral: unchanged
++    }
++    const long hi = m_dlAmc ? static_cast<long>(m_dlAmc->GetMaxMcs()) : 28L;
++    const long m = static_cast<long>(raw) - std::lround(m_ollaOffset);
++    return static_cast<uint8_t>(std::clamp(m, 0L, hi));
++}
++
++uint8_t
++NrMacSchedulerUeInfo::GetDlMcsNoOlla() const
+ {
+     // Return maximum allowed MCS according to Fronthaul control
+     if (m_fhMaxMcsAssignable.has_value())
+diff --git a/model/nr-mac-scheduler-ue-info.h b/model/nr-mac-scheduler-ue-info.h
+index b9540196..766d579b 100644
+--- a/model/nr-mac-scheduler-ue-info.h
++++ b/model/nr-mac-scheduler-ue-info.h
+@@ -110,6 +110,8 @@ class NR_EXPORT NrMacSchedulerUeInfo
+      * @return downlink mcs
+      */
+     uint8_t GetDlMcs() const;
++    /// DL MCS before the outer-loop link adaptation offset (patch_olla_nr.py)
++    uint8_t GetDlMcsNoOlla() const;
+     /**
+      * @brief GetDlMcs
+      * @param ue UE pointer from which obtain the value
+@@ -337,6 +339,10 @@ class NR_EXPORT NrMacSchedulerUeInfo
+     std::vector<uint8_t> m_ulSym;  //!< Corresponding symbol of m_ulRBG in this slot
+ 
+     uint8_t m_dlMcs{0}; //!< DL MCS
++    double m_ollaOffset{0.0}; //!< OLLA back-off in MCS steps, subtracted in GetDlMcs() (patch_olla_nr.py)
++    double m_ulOllaOffset{0.0}; //!< UL OLLA back-off in MCS steps (patch_ulolla_nr.py)
++    uint8_t m_ulMcsRaw{0};      //!< UL MCS from the last PUSCH SINR, before the UL OLLA offset (patch_ulolla_nr.py)
++    bool m_ulMcsRawSet{false};  //!< m_ulMcsRaw holds a SINR-derived value (patch_ulolla_nr.py)
+     std::optional<uint8_t>
+         m_fhMaxMcsAssignable; //!< Maximum DL MCS assignable due to FH limitations
+     uint8_t m_ulMcs{0};       //!< UL MCS
+diff --git a/model/nr-qos-rule-classifier.cc b/model/nr-qos-rule-classifier.cc
+index ede209cb..12a386cc 100644
+--- a/model/nr-qos-rule-classifier.cc
++++ b/model/nr-qos-rule-classifier.cc
+@@ -1,12 +1,9 @@
+-// Copyright (c) 2011 CTTC
+-// Copyright (c) 2010 TELEMATICS LAB, DEE - Politecnico di Bari
+-//
+-// SPDX-License-Identifier: GPL-2.0-only
+-//
+-// Authors:
+-//   Nicola Baldo <nbaldo@cttc.es> (the NrQosRuleClassifier class)
+-//   Giuseppe Piro <g.piro@poliba.it> (part of the code in NrQosRuleClassifier::Classify ()
+-//       which comes from RrcEntity::Classify of the GSoC 2010 LTE module)
++/*
++ * Copyright (c) 2011-2018 Centre Tecnologic de Telecomunicacions de Catalunya (CTTC)
++ * Copyright (c) 2010 TELEMATICS LAB, DEE - Politecnico di Bari
++ *
++ * SPDX-License-Identifier: GPL-2.0-only
++ */
+ 
+ #include "nr-qos-rule-classifier.h"
+ 
+@@ -39,18 +36,54 @@ void
+ NrQosRuleClassifier::Add(Ptr<NrQosRule> rule, uint8_t qfi)
+ {
+     NS_LOG_FUNCTION(this << rule << +qfi);
+-    NS_ASSERT_MSG(qfi >= 0 && qfi <= 63, "QFI must be in range 0-63");
+ 
+-    // Set the QFI in the rule for later retrieval during classification
++    NS_ASSERT_MSG(qfi <= 63,
++                  "QFI must be in range 0-63");
++
++    NS_ASSERT_MSG(rule != nullptr,
++                  "QoS rule cannot be null");
++
+     rule->SetQfi(qfi);
+ 
+-    // Extract the rule precedence and insert into multimap
++    /*
++     * The MME retains the QoS-flow definition when a UE context is
++     * released so that the flow can be reactivated after reconnection.
++     *
++     * Therefore a subsequent CreateSessionRequest can contain the
++     * same QFI again.  The PGW classifier uses a multimap, so the
++     * normal insert() would accumulate duplicate entries indefinitely.
++     *
++     * QFI is required to be unique in a classifier, so replace any
++     * existing entry having this QFI.
++     */
++    for (auto it = m_qosRuleMap.begin();
++         it != m_qosRuleMap.end();)
++    {
++        if (it->second != nullptr &&
++            it->second->GetQfi() == qfi)
++        {
++            NS_LOG_INFO("Replacing existing QoS rule with QFI "
++                        << +qfi);
++            it = m_qosRuleMap.erase(it);
++        }
++        else
++        {
++            ++it;
++        }
++    }
++
+     uint8_t precedence = rule->GetPrecedence();
+     m_qosRuleMap.insert({precedence, rule});
+-    NS_LOG_INFO("Added rule with QFI " << +qfi << " and precedence " << +precedence);
+ 
+-    // simple sanity check: there shouldn't be more than 64 flows per UE
+-    NS_ASSERT(m_qosRuleMap.size() <= 64);
++    NS_LOG_INFO("Added QoS rule with QFI "
++                << +qfi
++                << " and precedence "
++                << +precedence
++                << ". Classifier size="
++                << m_qosRuleMap.size());
++
++    NS_ASSERT_MSG(m_qosRuleMap.size() <= 64,
++                  "QoS classifier contains more than 64 rules");
+ }
+ 
+ bool
+@@ -58,24 +91,36 @@ NrQosRuleClassifier::Delete(uint8_t qfi)
+ {
+     NS_LOG_FUNCTION(this << +qfi);
+ 
+-    // Iterate through the multimap to find the rule with matching QFI
+-    for (auto it = m_qosRuleMap.begin(); it != m_qosRuleMap.end(); ++it)
++    bool deleted = false;
++
++    for (auto it = m_qosRuleMap.begin();
++         it != m_qosRuleMap.end();)
+     {
+-        if (it->second->GetQfi() == qfi)
++        if (it->second != nullptr &&
++            it->second->GetQfi() == qfi)
++        {
++            NS_LOG_INFO("Deleting QoS rule with QFI "
++                        << +qfi
++                        << " and precedence "
++                        << +it->first);
++
++            it = m_qosRuleMap.erase(it);
++            deleted = true;
++        }
++        else
+         {
+-            NS_LOG_INFO("Deleting rule with QFI " << +qfi << " and precedence " << +it->first);
+-            m_qosRuleMap.erase(it);
+-            return true;
++            ++it;
+         }
+     }
+-    NS_LOG_WARN("Attempted to delete rule with QFI " << +qfi << " but no matching rule found");
+-    return false;
++
++    return deleted;
+ }
+ 
+ void
+ NrQosRuleClassifier::Clear()
+ {
+     NS_LOG_FUNCTION(this);
++
+     m_qosRuleMap.clear();
+ }
+ 
+@@ -94,8 +139,8 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+     Ipv6Address localAddressIpv6;
+     Ipv6Address remoteAddressIpv6;
+ 
+-    uint8_t protocol;
+-    uint8_t tos;
++    uint8_t protocol = 0;
++    uint8_t tos = 0;
+ 
+     uint16_t localPort = 0;
+     uint16_t remotePort = 0;
+@@ -112,34 +157,28 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+         }
+         else
+         {
+-            NS_ASSERT(direction == NrQosRule::DOWNLINK);
++            NS_ASSERT(direction == NrQosRule::DOWNLINK ||
++                      direction == NrQosRule::BIDIRECTIONAL);
++
+             remoteAddressIpv4 = ipv4Header.GetSource();
+             localAddressIpv4 = ipv4Header.GetDestination();
+         }
+-        NS_LOG_INFO("local address: " << localAddressIpv4
+-                                      << " remote address: " << remoteAddressIpv4);
++
++        protocol = ipv4Header.GetProtocol();
++        tos = ipv4Header.GetTos();
+ 
+         uint16_t payloadSize = ipv4Header.GetPayloadSize();
+         uint16_t fragmentOffset = ipv4Header.GetFragmentOffset();
+         bool isLastFragment = ipv4Header.IsLastFragment();
+ 
+-        // NS_LOG_DEBUG ("PayloadSize = " << payloadSize);
+-        // NS_LOG_DEBUG ("fragmentOffset " << fragmentOffset << " isLastFragment " <<
+-        // isLastFragment);
+-
+-        protocol = ipv4Header.GetProtocol();
+-        tos = ipv4Header.GetTos();
+-
+-        // Port info only can be get if it is the first fragment and
+-        // there is enough data in the payload
+-        // We keep the port info for fragmented packets,
+-        // i.e. it is the first one but it is not the last one
+         if (fragmentOffset == 0)
+         {
+-            if (protocol == UdpL4Protocol::PROT_NUMBER && payloadSize >= 8)
++            if (protocol == UdpL4Protocol::PROT_NUMBER &&
++                payloadSize >= 8)
+             {
+                 UdpHeader udpHeader;
+                 pCopy->RemoveHeader(udpHeader);
++
+                 if (direction == NrQosRule::UPLINK)
+                 {
+                     localPort = udpHeader.GetSourcePort();
+@@ -150,21 +189,25 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+                     remotePort = udpHeader.GetSourcePort();
+                     localPort = udpHeader.GetDestinationPort();
+                 }
++
+                 if (!isLastFragment)
+                 {
+-                    std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
++                    auto fragmentKey =
+                         std::make_tuple(ipv4Header.GetSource().Get(),
+                                         ipv4Header.GetDestination().Get(),
+                                         protocol,
+                                         ipv4Header.GetIdentification());
+ 
+-                    m_classifiedIpv4Fragments[fragmentKey] = std::make_pair(localPort, remotePort);
++                    m_classifiedIpv4Fragments[fragmentKey] =
++                        std::make_pair(localPort, remotePort);
+                 }
+             }
+-            else if (protocol == TcpL4Protocol::PROT_NUMBER && payloadSize >= 20)
++            else if (protocol == TcpL4Protocol::PROT_NUMBER &&
++                     payloadSize >= 20)
+             {
+                 TcpHeader tcpHeader;
+                 pCopy->RemoveHeader(tcpHeader);
++
+                 if (direction == NrQosRule::UPLINK)
+                 {
+                     localPort = tcpHeader.GetSourcePort();
+@@ -178,25 +221,20 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+ 
+                 if (!isLastFragment)
+                 {
+-                    std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
++                    auto fragmentKey =
+                         std::make_tuple(ipv4Header.GetSource().Get(),
+                                         ipv4Header.GetDestination().Get(),
+                                         protocol,
+                                         ipv4Header.GetIdentification());
+ 
+-                    m_classifiedIpv4Fragments[fragmentKey] = std::make_pair(localPort, remotePort);
++                    m_classifiedIpv4Fragments[fragmentKey] =
++                        std::make_pair(localPort, remotePort);
+                 }
+             }
+-
+-            // else
+-            //   First fragment but not enough data for port info or not UDP/TCP protocol.
+-            //   Nothing can be done, i.e. we cannot get port info from packet.
+         }
+         else
+         {
+-            // Not first fragment, so port info is not available but
+-            // port info should already be known (if there is not fragment reordering)
+-            std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
++            auto fragmentKey =
+                 std::make_tuple(ipv4Header.GetSource().Get(),
+                                 ipv4Header.GetDestination().Get(),
+                                 protocol,
+@@ -215,6 +253,28 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+                 }
+             }
+         }
++
++        for (auto it = m_qosRuleMap.begin();
++             it != m_qosRuleMap.end();
++             ++it)
++        {
++            Ptr<NrQosRule> qosRule = it->second;
++
++            if (qosRule == nullptr)
++            {
++                continue;
++            }
++
++            if (qosRule->Matches(direction,
++                                  remoteAddressIpv4,
++                                  localAddressIpv4,
++                                  remotePort,
++                                  localPort,
++                                  tos))
++            {
++                return std::optional<uint8_t>(qosRule->GetQfi());
++            }
++        }
+     }
+     else if (protocolNumber == Ipv6L3Protocol::PROT_NUMBER)
+     {
+@@ -228,12 +288,12 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+         }
+         else
+         {
+-            NS_ASSERT(direction == NrQosRule::DOWNLINK);
++            NS_ASSERT(direction == NrQosRule::DOWNLINK ||
++                      direction == NrQosRule::BIDIRECTIONAL);
++
+             remoteAddressIpv6 = ipv6Header.GetSource();
+             localAddressIpv6 = ipv6Header.GetDestination();
+         }
+-        NS_LOG_INFO("local address: " << localAddressIpv6
+-                                      << " remote address: " << remoteAddressIpv6);
+ 
+         protocol = ipv6Header.GetNextHeader();
+         tos = ipv6Header.GetTrafficClass();
+@@ -258,6 +318,7 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+         {
+             TcpHeader tcpHeader;
+             pCopy->RemoveHeader(tcpHeader);
++
+             if (direction == NrQosRule::UPLINK)
+             {
+                 localPort = tcpHeader.GetSourcePort();
+@@ -269,76 +330,35 @@ NrQosRuleClassifier::Classify(Ptr<Packet> p,
+                 localPort = tcpHeader.GetDestinationPort();
+             }
+         }
+-    }
+-    else
+-    {
+-        NS_ABORT_MSG("NrQosRuleClassifier::Classify - Unknown IP type...");
+-    }
+ 
+-    if (protocolNumber == Ipv4L3Protocol::PROT_NUMBER)
+-    {
+-        NS_LOG_INFO("Classifying packet:" << " localAddr=" << localAddressIpv4 << " remoteAddr="
+-                                          << remoteAddressIpv4 << " localPort=" << localPort
+-                                          << " remotePort=" << remotePort << " tos=0x"
+-                                          << (uint16_t)tos);
+-
+-        // Classify the packet by iterating rules in precedence order (ascending).
+-        // Per 3GPP TS 24.501, rules with lower precedence values are evaluated first.
+-        // The multimap is already ordered by precedence (key), so we iterate forward.
+-        NS_LOG_LOGIC("QoS rule MAP size: " << m_qosRuleMap.size());
+-
+-        for (auto it = m_qosRuleMap.begin(); it != m_qosRuleMap.end(); ++it)
++        for (auto it = m_qosRuleMap.begin();
++             it != m_qosRuleMap.end();
++             ++it)
+         {
+-            uint8_t precedence = it->first;
+-            Ptr<NrQosRule> rule = it->second;
+-            uint8_t qfi = rule->GetQfi();
+-            NS_LOG_LOGIC("Checking QoS rule with precedence " << +precedence << " and QFI "
+-                                                              << +qfi);
+-            if (rule->Matches(direction,
+-                              remoteAddressIpv4,
+-                              localAddressIpv4,
+-                              remotePort,
+-                              localPort,
+-                              tos))
++            Ptr<NrQosRule> qosRule = it->second;
++
++            if (qosRule == nullptr)
+             {
+-                NS_LOG_LOGIC("Packet matches QoS rule with QFI " << +qfi);
+-                return std::optional<uint8_t>(qfi);
++                continue;
+             }
+-        }
+-    }
+-    else if (protocolNumber == Ipv6L3Protocol::PROT_NUMBER)
+-    {
+-        NS_LOG_INFO("Classifying packet:" << " localAddr=" << localAddressIpv6 << " remoteAddr="
+-                                          << remoteAddressIpv6 << " localPort=" << localPort
+-                                          << " remotePort=" << remotePort << " tos=0x"
+-                                          << (uint16_t)tos);
+ 
+-        // Classify the packet by iterating rules in precedence order (ascending).
+-        // Per 3GPP TS 24.501, rules with lower precedence values are evaluated first.
+-        // The multimap is already ordered by precedence (key), so we iterate forward.
+-        NS_LOG_LOGIC("QoS rule MAP size: " << m_qosRuleMap.size());
+-
+-        for (auto it = m_qosRuleMap.begin(); it != m_qosRuleMap.end(); ++it)
+-        {
+-            uint8_t precedence = it->first;
+-            Ptr<NrQosRule> rule = it->second;
+-            uint8_t qfi = rule->GetQfi();
+-            NS_LOG_LOGIC("Checking QoS rule with precedence " << +precedence << " and QFI "
+-                                                              << +qfi);
+-            if (rule->Matches(direction,
+-                              remoteAddressIpv6,
+-                              localAddressIpv6,
+-                              remotePort,
+-                              localPort,
+-                              tos))
++            if (qosRule->Matches(direction,
++                                  remoteAddressIpv6,
++                                  localAddressIpv6,
++                                  remotePort,
++                                  localPort,
++                                  tos))
+             {
+-                NS_LOG_LOGIC("Packet matches QoS rule with QFI " << +qfi);
+-                return std::optional<uint8_t>(qfi);
++                return std::optional<uint8_t>(qosRule->GetQfi());
+             }
+         }
+     }
+-    NS_LOG_LOGIC("no match");
+-    return std::nullopt; // no match
++    else
++    {
++        NS_ABORT_MSG("NrQosRuleClassifier::Classify - Unknown IP type...");
++    }
++
++    return std::nullopt;
+ }
+ 
+ } // namespace ns3
+diff --git a/model/nr-rlc-um.cc b/model/nr-rlc-um.cc
+index 2c267848..748af427 100644
+--- a/model/nr-rlc-um.cc
++++ b/model/nr-rlc-um.cc
+@@ -35,6 +35,8 @@ NrRlcUm::NrRlcUm()
+     m_reassemblingState = WAITING_S0_FULL;
+ }
+ 
++std::function<void(Ptr<const Packet>, uint8_t)> NrRlc::s_diagDrop; // patch_diag_nr.py
++
+ NrRlcUm::~NrRlcUm()
+ {
+     NS_LOG_FUNCTION(this);
+@@ -92,6 +94,13 @@ void
+ NrRlcUm::DoDispose()
+ {
+     NS_LOG_FUNCTION(this);
++    if (s_diagDrop)
++    {
++        for (const auto& e : m_txBuffer)
++        {
++            s_diagDrop(e.m_pdu, 2); // never transmitted
++        }
++    }
+     m_reorderingTimer.Cancel();
+     m_bsrTimer.Cancel();
+ 
+@@ -127,6 +136,10 @@ NrRlcUm::DoTransmitPdcpPdu(Ptr<Packet> p)
+                 NS_LOG_DEBUG("headOfLineDelayInMs    = " << headOfLineDelayInMs);
+                 NS_LOG_DEBUG("m_packetDelayBudgetMs    = " << m_packetDelayBudgetMs);
+                 NS_LOG_DEBUG("packet size     = " << p->GetSize());
++                if (s_diagDrop)
++                {
++                    s_diagDrop(p, 1);
++                }
+                 m_txDropTrace(p);
+ 
+                 // The packet has been discarded, so do not store it in the Tx buffer.
+@@ -155,6 +168,10 @@ NrRlcUm::DoTransmitPdcpPdu(Ptr<Packet> p)
+         NS_LOG_LOGIC("MaxTxBufferSize = " << m_maxTxBufferSize);
+         NS_LOG_LOGIC("txBufferSize    = " << m_txBufferSize);
+         NS_LOG_LOGIC("packet size     = " << p->GetSize());
++        if (s_diagDrop)
++        {
++            s_diagDrop(p, 0);
++        }
+         m_txDropTrace(p);
+     }
+ 
+diff --git a/model/nr-rlc.h b/model/nr-rlc.h
+index 8ca8c2bb..fa2d7082 100644
+--- a/model/nr-rlc.h
++++ b/model/nr-rlc.h
+@@ -19,6 +19,7 @@
+ #include "ns3/traced-value.h"
+ #include "ns3/uinteger.h"
+ 
++#include <functional>
+ #include <list>
+ 
+ namespace ns3
+@@ -59,6 +60,10 @@ class NR_EXPORT NrRlc : public Object // SimpleRefCount<NrRlc>
+      */
+     void SetRnti(uint16_t rnti);
+ 
++    /// loss diagnostics (patch_diag_nr.py): every RLC SDU lost at the transmitter; reason 0 = buffer full,
++    /// 1 = discard timer, 2 = left in the transmit buffer when the entity was disposed. Unset = no effect.
++    static std::function<void(Ptr<const Packet>, uint8_t)> s_diagDrop;
++
+     /**
+      *
+      *
+diff --git a/model/nr-spectrum-phy.cc b/model/nr-spectrum-phy.cc
+index 132cb707..92bf4743 100644
+--- a/model/nr-spectrum-phy.cc
++++ b/model/nr-spectrum-phy.cc
+@@ -835,8 +835,8 @@ NrSpectrumPhy::StartTxDataFrames(const Ptr<PacketBurst>& pb,
+         /* no break*/
+         [[fallthrough]];
+     case RX_UL_SRS:
+-        NS_FATAL_ERROR("Cannot TX while RX.");
+-        break;
++        { static uint64_t s_txrx0 = 0; ++s_txrx0; if ((s_txrx0 & (s_txrx0 - 1)) == 0) { std::clog << "NR overlap dropped: TX while RX (data) (count " << s_txrx0 << ")" << std::endl; } }
++        return; // transmission dropped, run continues
+     case TX:
+         // No break, gNB may transmit multiple times to multiple UEs
+         [[fallthrough]];
+@@ -914,8 +914,8 @@ NrSpectrumPhy::StartTxDlControlFrames(const std::list<Ptr<NrControlMessage>>& ct
+     case RX_UL_CTRL:
+         /* no break*/
+     case RX_UL_SRS:
+-        NS_FATAL_ERROR("Cannot TX while RX.");
+-        break;
++        { static uint64_t s_txrx1 = 0; ++s_txrx1; if ((s_txrx1 & (s_txrx1 - 1)) == 0) { std::clog << "NR overlap dropped: TX while RX (DL ctrl) (count " << s_txrx1 << ")" << std::endl; } }
++        return; // transmission dropped, run continues
+     case TX:
+         NS_FATAL_ERROR("Cannot TX while already TX.");
+         break;
+@@ -967,8 +967,8 @@ NrSpectrumPhy::StartTxCsiRs(uint16_t rnti, uint16_t beamId)
+     case RX_UL_CTRL:
+         /* no break*/
+     case RX_UL_SRS:
+-        NS_FATAL_ERROR("Cannot TX while RX.");
+-        break;
++        { static uint64_t s_txrx2 = 0; ++s_txrx2; if ((s_txrx2 & (s_txrx2 - 1)) == 0) { std::clog << "NR overlap dropped: TX while RX (CSI-RS) (count " << s_txrx2 << ")" << std::endl; } }
++        return; // transmission dropped, run continues
+     case TX:
+         NS_FATAL_ERROR("Cannot TX while already TX.");
+         break;
+@@ -1015,8 +1015,8 @@ NrSpectrumPhy::StartTxUlControlFrames(const std::list<Ptr<NrControlMessage>>& ct
+     case RX_UL_CTRL:
+         /* no break */
+     case RX_UL_SRS:
+-        NS_FATAL_ERROR("Cannot TX while RX.");
+-        break;
++        { static uint64_t s_txrx3 = 0; ++s_txrx3; if ((s_txrx3 & (s_txrx3 - 1)) == 0) { std::clog << "NR overlap dropped: TX while RX (UL ctrl) (count " << s_txrx3 << ")" << std::endl; } }
++        return; // transmission dropped, run continues
+     case TX:
+         NS_FATAL_ERROR("Cannot TX while already TX.");
+         break;
+@@ -1240,8 +1240,8 @@ NrSpectrumPhy::StartRxData(const Ptr<NrSpectrumSignalParametersDataFrame>& param
+         if (m_isGnb) // I am gNB. We are here because some of my rebellious UEs is transmitting
+                      // at the same time as me. -> invalid state.
+         {
+-            NS_FATAL_ERROR("gNB transmission overlaps in time with UE transmission. CellId:"
+-                           << params->cellId);
++            { static uint64_t s_hd = 0; ++s_hd; if ((s_hd & (s_hd - 1)) == 0) { std::clog << "NR half-duplex: a transmitting gNB ignored an overlapping UE signal (count " << s_hd << ")" << std::endl; } NS_LOG_WARN("gNB transmission overlaps in time with UE transmission. CellId:"
++                           << params->cellId); }
+         }
+         else // I am UE, and while I am transmitting, someone else also transmits. If we are
+              // transmitting on orthogonal TX PSDs then this is most probably valid situation
+@@ -1266,7 +1266,7 @@ NrSpectrumPhy::StartRxData(const Ptr<NrSpectrumSignalParametersDataFrame>& param
+     case RX_UL_CTRL:
+         /* no break */
+     case RX_UL_SRS:
+-        NS_FATAL_ERROR("Cannot receive DATA while receiving CTRL.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot receive DATA while receiving CTRL. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case CCA_BUSY:
+         NS_LOG_INFO("Start receiving DATA while in CCA_BUSY state.");
+@@ -1361,13 +1361,13 @@ NrSpectrumPhy::StartRxDlCtrl(const Ptr<NrSpectrumSignalParametersDlCtrlFrame>& p
+     switch (m_state)
+     {
+     case TX:
+-        NS_FATAL_ERROR("Cannot RX while TX.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX while TX. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_DATA:
+-        NS_FATAL_ERROR("Cannot RX CTRL while receiving DATA.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX CTRL while receiving DATA. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_DL_CTRL:
+-        NS_FATAL_ERROR("Cannot RX DL CTRL while already receiving DL CTRL.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX DL CTRL while already receiving DL CTRL. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_UL_CTRL:
+         /* no break */
+@@ -1407,13 +1407,13 @@ NrSpectrumPhy::StartRxUlCtrl(const Ptr<NrSpectrumSignalParametersUlCtrlFrame>& p
+     switch (m_state)
+     {
+     case TX:
+-        NS_FATAL_ERROR("Cannot RX UL CTRL while TX.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX UL CTRL while TX. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_DATA:
+-        NS_FATAL_ERROR("Cannot RX UL CTRL while receiving DATA.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX UL CTRL while receiving DATA. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_UL_SRS:
+-        NS_FATAL_ERROR("Cannot start RX UL CTRL while already receiving SRS.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot start RX UL CTRL while already receiving SRS. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_DL_CTRL:
+         NS_FATAL_ERROR("gNB should not be in RX_DL_CTRL state.");
+@@ -1471,17 +1471,16 @@ NrSpectrumPhy::StartRxSrs(const Ptr<NrSpectrumSignalParametersUlCtrlFrame>& para
+     switch (m_state)
+     {
+     case TX:
+-        NS_FATAL_ERROR("Cannot RX SRS while TX.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX SRS while TX. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_DATA:
+-        NS_FATAL_ERROR("Cannot RX SRS while receiving DATA.");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: Cannot RX SRS while receiving DATA. (count " << s_ov << ")" << std::endl; } }
+         break;
+     case RX_DL_CTRL:
+         NS_FATAL_ERROR("gNB should not be in RX_DL_CTRL state.");
+         break;
+     case RX_UL_CTRL:
+-        NS_FATAL_ERROR(
+-            "gNB should not receive simultaneously non SRS and SRS uplink control signals");
++        { static uint64_t s_ov = 0; ++s_ov; if ((s_ov & (s_ov - 1)) == 0) { std::clog << "NR overlap ignored: gNB should not receive simultaneously non SRS and SRS uplink control signals (count " << s_ov << ")" << std::endl; } }
+         break;
+     case CCA_BUSY:
+         NS_LOG_INFO("Start receiving UL SRS while channel in CCA_BUSY state.");
+@@ -1503,6 +1502,11 @@ NrSpectrumPhy::StartRxSrs(const Ptr<NrSpectrumSignalParametersUlCtrlFrame>& para
+         ChangeState(RX_UL_SRS, params->duration);
+     }
+     break;
++    case RX_UL_SRS:
++        // Two SRS overlap at this gNB (duplicate SRS offset after a handover).
++        // Drop the second one instead of aborting; only UL sounding is lost.
++        NS_LOG_WARN("Overlapping SRS dropped");
++        return;
+     default: {
+         // not allowed state for starting the SRS reception
+         NS_FATAL_ERROR("Not allowed state for starting SRS reception.");

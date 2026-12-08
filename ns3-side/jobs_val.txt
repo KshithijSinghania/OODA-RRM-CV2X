@@ -1,0 +1,2 @@
+cl_s7_replaygold|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01|--policy replay --sched sched_gold.csv
+cl_s7_flat13|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --txMacro=24 --txRsu=17|--policy flat --offset -13

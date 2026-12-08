@@ -1,0 +1,12 @@
+live_s7_ooda_s1|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01
+live_s5_ooda_s1|--trajFile=traj_S5.csv --situation=S5 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320
+live_s7_oodac_s1|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01
+live_s5_oodac_s1|--trajFile=traj_S5.csv --situation=S5 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320
+live_s7_ooda_s2|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=2
+live_s5_ooda_s2|--trajFile=traj_S5.csv --situation=S5 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=2
+live_s7_oodac_s2|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=2
+live_s5_oodac_s2|--trajFile=traj_S5.csv --situation=S5 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=2
+live_s7_ooda_s3|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=3
+live_s5_ooda_s3|--trajFile=traj_S5.csv --situation=S5 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=3
+live_s7_oodac_s3|--trajFile=traj_S7.csv --situation=S7 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=3
+live_s5_oodac_s3|--trajFile=traj_S5.csv --situation=S5 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=3

@@ -1,0 +1,2 @@
+cl_s6_flat0_s1|--trajFile=traj_S6.csv --situation=S6 --tStart=515 --tEnd=625 --warmup=10 --srsPeriodicity=320 --RngRun=1|--policy flat --offset 0
+cl_s6_rsrp_s1|--trajFile=traj_S6.csv --situation=S6 --tStart=515 --tEnd=625 --warmup=10 --srsPeriodicity=320 --RngRun=1|--policy rsrp --table /home/hp/exchange/results/rsrp_teacher.json

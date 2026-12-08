@@ -1,0 +1,16 @@
+cl_s3_flat0_s1|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=1|--policy flat --offset 0
+cl_s3_f6_s1|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=1|--policy flat --offset -6
+cl_s3_f13_s1|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=1|--policy flat --offset -13
+cl_s3_rsrp_s1|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=1|--policy rsrp --table /home/hp/exchange/results/rsrp_teacher.json
+cl_s4_flat0_s1|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=1|--policy flat --offset 0
+cl_s4_f6_s1|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=1|--policy flat --offset -6
+cl_s4_f13_s1|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=1|--policy flat --offset -13
+cl_s4_rsrp_s1|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=1|--policy rsrp --table /home/hp/exchange/results/rsrp_teacher.json
+cl_s3_flat0_s2|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=2|--policy flat --offset 0
+cl_s3_f6_s2|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=2|--policy flat --offset -6
+cl_s3_f13_s2|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=2|--policy flat --offset -13
+cl_s3_rsrp_s2|--trajFile=traj_S3.csv --situation=S3 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --RngRun=2|--policy rsrp --table /home/hp/exchange/results/rsrp_teacher.json
+cl_s4_flat0_s2|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=2|--policy flat --offset 0
+cl_s4_f6_s2|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=2|--policy flat --offset -6
+cl_s4_f13_s2|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=2|--policy flat --offset -13
+cl_s4_rsrp_s2|--trajFile=traj_S4.csv --situation=S4 --tStart=90 --tEnd=200 --warmup=10 --srsPeriodicity=320 --ambulanceId=AMBULANCE_01 --RngRun=2|--policy rsrp --table /home/hp/exchange/results/rsrp_teacher.json

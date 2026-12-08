@@ -1,0 +1,31 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  unordered_map::at
+
+Program received signal SIGABRT, Aborted.
+__pthread_kill_implementation (no_tid=0, signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:44
+warning: 44	./nptl/pthread_kill.c: No such file or directory
+#0  __pthread_kill_implementation (no_tid=0, signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:44
+#1  __pthread_kill_internal (signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:78
+#2  __GI___pthread_kill (threadid=<optimized out>, signo=signo@entry=6) at ./nptl/pthread_kill.c:89
+#3  0x00007ffff4e4527e in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#4  0x00007ffff4e288ff in __GI_abort () at ./stdlib/abort.c:79
+#5  0x00007ffff52a5ff5 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#6  0x00007ffff52bb0da in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff52a5a55 in std::terminate() () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x00007ffff52bb391 in __cxa_throw () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x00007ffff52a932d in std::__throw_out_of_range(char const*) () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#10 0x00007ffff6bdda5a in ns3::BwpManagerAlgorithmStatic::GetBwpForQosFlow(ns3::NrQosFlow::FiveQi const&) const () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#11 0x00007ffff6be9b8c in ns3::BwpManagerGnb::GetBwpIndex(unsigned short, unsigned char) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#12 0x00007ffff6be9c0c in ns3::BwpManagerGnb::DoTransmitBufferStatusReport(ns3::NrMacSapProvider::BufferStatusReportParameters) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#13 0x00007ffff6e26ce4 in ns3::NrRlcUm::DoTransmitBufferStatusReport() () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#14 0x00007ffff6e32135 in ns3::NrRlcSpecificNrRlcSapProvider<ns3::NrRlc>::TransmitPdcpPdu(ns3::NrRlcSapProvider::TransmitPdcpPduParameters) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#15 0x00007ffff6dd946d in ns3::NrPdcp::DoTransmitPdcpSdu(ns3::NrPdcpSapProvider::TransmitPdcpSduParameters) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#16 0x00007ffff6ddb075 in ns3::NrPdcpSpecificNrPdcpSapProvider<ns3::NrPdcp>::TransmitPdcpSdu(ns3::NrPdcpSapProvider::TransmitPdcpSduParameters) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#17 0x00007ffff6cedb8c in ns3::NrUeManager::SendPacket(unsigned char, ns3::Ptr<ns3::Packet>) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#18 0x00007ffff6cf6f74 in ns3::NrUeManager::RecvRrcConnectionReconfigurationCompleted(ns3::NrRrcSap::RrcConnectionReconfigurationCompleted) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#19 0x00007ffff6cf742d in ns3::NrGnbRrc::DoRecvRrcConnectionReconfigurationCompleted(unsigned short, ns3::NrRrcSap::RrcConnectionReconfigurationCompleted) () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-nr-optimized.so
+#20 0x00007ffff5b0827c in ns3::DefaultSimulatorImpl::ProcessOneEvent() () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-core-optimized.so
+#21 0x00007ffff5b08379 in ns3::DefaultSimulatorImpl::Run() () at /home/hp/ns3/cl/ns-3.48/build/lib/libns3-dev-core-optimized.so
+#22 0x000055555556a4b6 in main ()

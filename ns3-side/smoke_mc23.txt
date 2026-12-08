@@ -1,0 +1,10 @@
+NR half-duplex: a transmitting gNB ignored an overlapping UE signal (count 1)
+NR half-duplex: a transmitting gNB ignored an overlapping UE signal (count 2)
+Vehicles 99, sites 12, sim end 6 s
+priority flow ON: TdmaQos scheduler; ToS 0xb8 -> 5QI 75 (GBR_V2X) dedicated flow per vehicle
+multi-class traffic ON: eMBB DL 1 Mbit/s, mMTC UL 10 pkt/s x 200 B, URLLC UL 10 pkt/s x 300 B per vehicle
+vehicle power control ON: default vehicle TxPower 23 dBm
+ambulance alert rule ON for AMBULANCE_01 (radius 300 m, 150/200 pkt/s)
+sim t=5 s   wall=8.639e-06 s
+sim t=6 s   wall=64.448 s
+Wrote smoke_mc23_ns3_5s.csv and smoke_mc23_cells_5s.csv

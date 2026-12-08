@@ -14,3 +14,6 @@ datasets/**
 !datasets/observe_ds/Situation_3/.gitkeep
 !datasets/splits/
 !datasets/splits/.gitkeep
+
+# model adapters and checkpoints (weights live outside the repo)
+loop/Fine-tune/adapters/

@@ -1,0 +1,2886 @@
+{
+  "scenario": "Indore-01",
+  "purpose": "Compact SUMO telemetry context for ns-3-calibrated C-V2X network modeling",
+  "input_files": [
+    "indore_03_telemetry_v1.csv"
+  ],
+  "input_file_count": 1,
+  "telemetry": {
+    "total_records": 3465937,
+    "vehicle_count": 939,
+    "simulation_start_s": 0.1,
+    "simulation_end_s": 2950.9,
+    "duration_s": 2950.8,
+    "spatial_extent": {
+      "min_x": -1.599,
+      "max_x": 2581.768,
+      "min_y": -1.439,
+      "max_y": 1666.551
+    }
+  },
+  "vehicle_statistics": {
+    "mean_speed_mps": {
+      "count": 939,
+      "mean": 6.868054986669424,
+      "median": 6.091577507598784,
+      "std": 4.68667936617719,
+      "min": 0.6599269271948607,
+      "p05": 1.3179117541481482,
+      "p25": 2.8527894250002364,
+      "p75": 9.601182712526592,
+      "p95": 15.636458086902149,
+      "max": 24.47437701149425
+    },
+    "speed_std_mps": {
+      "count": 939,
+      "mean": 5.978098137589278,
+      "median": 5.924544941991999,
+      "std": 2.3770299913670705,
+      "min": 0.3463615802116932,
+      "p05": 2.115434046391203,
+      "p25": 4.2058378401437135,
+      "p75": 7.56861276726547,
+      "p95": 10.070196472972219,
+      "max": 13.42734841920449
+    },
+    "mean_acceleration_mps2": {
+      "count": 939,
+      "mean": 0.014296940018730622,
+      "median": 0.00860228517764909,
+      "std": 0.12278927799332073,
+      "min": -0.6918981818181819,
+      "p05": -0.1342158262463688,
+      "p25": -0.025379395344523797,
+      "p75": 0.042801503396850266,
+      "p95": 0.18123826466099788,
+      "max": 0.9208490566037737
+    },
+    "acceleration_std_mps2": {
+      "count": 939,
+      "mean": 1.2167677186358532,
+      "median": 1.1941554287427307,
+      "std": 0.4907448292206474,
+      "min": 0.28456039585533455,
+      "p05": 0.49236736822068805,
+      "p25": 0.8164546029332335,
+      "p75": 1.5603610154060823,
+      "p95": 2.0680203028444057,
+      "max": 2.603661430291719
+    },
+    "mean_waiting_time_s": {
+      "count": 939,
+      "mean": 18.137561656883687,
+      "median": 2.8531223267750216,
+      "std": 28.357199517395184,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 0.2538007408873366,
+      "p75": 22.499371947929546,
+      "p95": 79.45377250151243,
+      "max": 134.88037228541884
+    },
+    "max_waiting_time_s": {
+      "count": 939,
+      "mean": 80.45367412140575,
+      "median": 29.5,
+      "std": 103.73191981503103,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 8.95,
+      "p75": 120.4,
+      "p95": 315.82,
+      "max": 368.1
+    },
+    "total_accumulated_waiting_time_s": {
+      "count": 939,
+      "mean": 47.89201277955272,
+      "median": 37.5,
+      "std": 39.96389135260079,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 9.75,
+      "p75": 100.0,
+      "p95": 100.0,
+      "max": 100.0
+    },
+    "max_distance_travelled_m": {
+      "count": 939,
+      "mean": 1437.4486368477103,
+      "median": 1290.407,
+      "std": 793.8002549283333,
+      "min": 366.804,
+      "p05": 533.5963,
+      "p25": 888.4815,
+      "p75": 1752.0735,
+      "p95": 3426.7115999999974,
+      "max": 5615.398
+    },
+    "mobility_stress": {
+      "count": 939,
+      "mean": 0.4822294408945687,
+      "median": 0.499864,
+      "std": 0.1709174695645382,
+      "min": 0.112566,
+      "p05": 0.1992201,
+      "p25": 0.34223400000000004,
+      "p75": 0.605866,
+      "p95": 0.7442696999999999,
+      "max": 0.865383
+    }
+  },
+  "mobility_stress_distribution": {
+    "very_low": 48,
+    "low": 270,
+    "moderate": 377,
+    "high": 223,
+    "very_high": 21
+  },
+  "correlations": {
+    "mean_speed_mps": {
+      "mean_speed_mps": 1.0,
+      "speed_std_mps": 0.5738,
+      "mean_acceleration_mps2": 0.0329,
+      "acceleration_std_mps2": 0.8148,
+      "mean_waiting_time_s": -0.5649,
+      "max_waiting_time_s": -0.6084,
+      "max_distance_travelled_m": -0.0921,
+      "mobility_stress": -0.8746
+    },
+    "speed_std_mps": {
+      "mean_speed_mps": 0.5738,
+      "speed_std_mps": 1.0,
+      "mean_acceleration_mps2": 0.0146,
+      "acceleration_std_mps2": 0.6527,
+      "mean_waiting_time_s": -0.2761,
+      "max_waiting_time_s": -0.2999,
+      "max_distance_travelled_m": -0.1885,
+      "mobility_stress": -0.2927
+    },
+    "mean_acceleration_mps2": {
+      "mean_speed_mps": 0.0329,
+      "speed_std_mps": 0.0146,
+      "mean_acceleration_mps2": 1.0,
+      "acceleration_std_mps2": -0.0041,
+      "mean_waiting_time_s": -0.0411,
+      "max_waiting_time_s": -0.0451,
+      "max_distance_travelled_m": -0.0709,
+      "mobility_stress": -0.0614
+    },
+    "acceleration_std_mps2": {
+      "mean_speed_mps": 0.8148,
+      "speed_std_mps": 0.6527,
+      "mean_acceleration_mps2": -0.0041,
+      "acceleration_std_mps2": 1.0,
+      "mean_waiting_time_s": -0.5225,
+      "max_waiting_time_s": -0.5678,
+      "max_distance_travelled_m": -0.3231,
+      "mobility_stress": -0.6443
+    },
+    "mean_waiting_time_s": {
+      "mean_speed_mps": -0.5649,
+      "speed_std_mps": -0.2761,
+      "mean_acceleration_mps2": -0.0411,
+      "acceleration_std_mps2": -0.5225,
+      "mean_waiting_time_s": 1.0,
+      "max_waiting_time_s": 0.9726,
+      "max_distance_travelled_m": -0.1058,
+      "mobility_stress": 0.7758
+    },
+    "max_waiting_time_s": {
+      "mean_speed_mps": -0.6084,
+      "speed_std_mps": -0.2999,
+      "mean_acceleration_mps2": -0.0451,
+      "acceleration_std_mps2": -0.5678,
+      "mean_waiting_time_s": 0.9726,
+      "max_waiting_time_s": 1.0,
+      "max_distance_travelled_m": -0.0189,
+      "mobility_stress": 0.7866
+    },
+    "max_distance_travelled_m": {
+      "mean_speed_mps": -0.0921,
+      "speed_std_mps": -0.1885,
+      "mean_acceleration_mps2": -0.0709,
+      "acceleration_std_mps2": -0.3231,
+      "mean_waiting_time_s": -0.1058,
+      "max_waiting_time_s": -0.0189,
+      "max_distance_travelled_m": 1.0,
+      "mobility_stress": -0.1113
+    },
+    "mobility_stress": {
+      "mean_speed_mps": -0.8746,
+      "speed_std_mps": -0.2927,
+      "mean_acceleration_mps2": -0.0614,
+      "acceleration_std_mps2": -0.6443,
+      "mean_waiting_time_s": 0.7758,
+      "max_waiting_time_s": 0.7866,
+      "max_distance_travelled_m": -0.1113,
+      "mobility_stress": 1.0
+    }
+  },
+  "time_evolution": [
+    {
+      "time_start_s": 0,
+      "time_end_s": 10,
+      "telemetry_records": 1320,
+      "active_vehicles": 18,
+      "mean_speed_mps": 13.950268181818181,
+      "median_speed_mps": 12.407,
+      "mean_waiting_time_s": 0.0968181818181818
+    },
+    {
+      "time_start_s": 10,
+      "time_end_s": 20,
+      "telemetry_records": 2276,
+      "active_vehicles": 29,
+      "mean_speed_mps": 10.810492970123024,
+      "median_speed_mps": 8.912500000000001,
+      "mean_waiting_time_s": 0.6888400702987698
+    },
+    {
+      "time_start_s": 20,
+      "time_end_s": 30,
+      "telemetry_records": 3708,
+      "active_vehicles": 47,
+      "mean_speed_mps": 10.832442826321468,
+      "median_speed_mps": 8.4775,
+      "mean_waiting_time_s": 1.0401024811218986
+    },
+    {
+      "time_start_s": 30,
+      "time_end_s": 40,
+      "telemetry_records": 5818,
+      "active_vehicles": 69,
+      "mean_speed_mps": 9.845974905465795,
+      "median_speed_mps": 8.02,
+      "mean_waiting_time_s": 1.5772946029563426
+    },
+    {
+      "time_start_s": 40,
+      "time_end_s": 50,
+      "telemetry_records": 7775,
+      "active_vehicles": 84,
+      "mean_speed_mps": 9.80909697749196,
+      "median_speed_mps": 7.869,
+      "mean_waiting_time_s": 0.6878585209003216
+    },
+    {
+      "time_start_s": 50,
+      "time_end_s": 60,
+      "telemetry_records": 9465,
+      "active_vehicles": 106,
+      "mean_speed_mps": 9.559821130480719,
+      "median_speed_mps": 7.484,
+      "mean_waiting_time_s": 1.2524881141045958
+    },
+    {
+      "time_start_s": 60,
+      "time_end_s": 70,
+      "telemetry_records": 10830,
+      "active_vehicles": 121,
+      "mean_speed_mps": 9.350361588180979,
+      "median_speed_mps": 7.851,
+      "mean_waiting_time_s": 2.0121975992613113
+    },
+    {
+      "time_start_s": 70,
+      "time_end_s": 80,
+      "telemetry_records": 12307,
+      "active_vehicles": 134,
+      "mean_speed_mps": 9.61703997724872,
+      "median_speed_mps": 7.746,
+      "mean_waiting_time_s": 2.6277159340212886
+    },
+    {
+      "time_start_s": 80,
+      "time_end_s": 90,
+      "telemetry_records": 13944,
+      "active_vehicles": 151,
+      "mean_speed_mps": 9.270775530694205,
+      "median_speed_mps": 7.9745,
+      "mean_waiting_time_s": 2.97736660929432
+    },
+    {
+      "time_start_s": 90,
+      "time_end_s": 100,
+      "telemetry_records": 14686,
+      "active_vehicles": 157,
+      "mean_speed_mps": 9.437483249353125,
+      "median_speed_mps": 8.1175,
+      "mean_waiting_time_s": 3.948917336238594
+    },
+    {
+      "time_start_s": 100,
+      "time_end_s": 110,
+      "telemetry_records": 15552,
+      "active_vehicles": 164,
+      "mean_speed_mps": 8.732756301440329,
+      "median_speed_mps": 7.657500000000001,
+      "mean_waiting_time_s": 4.343711419753087
+    },
+    {
+      "time_start_s": 110,
+      "time_end_s": 120,
+      "telemetry_records": 16164,
+      "active_vehicles": 173,
+      "mean_speed_mps": 7.780239544667162,
+      "median_speed_mps": 7.4245,
+      "mean_waiting_time_s": 5.053377876763178
+    },
+    {
+      "time_start_s": 120,
+      "time_end_s": 130,
+      "telemetry_records": 16522,
+      "active_vehicles": 175,
+      "mean_speed_mps": 6.961634547875559,
+      "median_speed_mps": 6.2475000000000005,
+      "mean_waiting_time_s": 6.815216075535649
+    },
+    {
+      "time_start_s": 130,
+      "time_end_s": 140,
+      "telemetry_records": 17424,
+      "active_vehicles": 188,
+      "mean_speed_mps": 7.531924816345271,
+      "median_speed_mps": 7.0329999999999995,
+      "mean_waiting_time_s": 8.380928604224058
+    },
+    {
+      "time_start_s": 140,
+      "time_end_s": 150,
+      "telemetry_records": 18180,
+      "active_vehicles": 194,
+      "mean_speed_mps": 7.327821562156214,
+      "median_speed_mps": 6.1025,
+      "mean_waiting_time_s": 8.365335533553354
+    },
+    {
+      "time_start_s": 150,
+      "time_end_s": 160,
+      "telemetry_records": 18925,
+      "active_vehicles": 200,
+      "mean_speed_mps": 6.789030277410833,
+      "median_speed_mps": 6.382,
+      "mean_waiting_time_s": 8.89974108322325
+    },
+    {
+      "time_start_s": 160,
+      "time_end_s": 170,
+      "telemetry_records": 20085,
+      "active_vehicles": 212,
+      "mean_speed_mps": 6.76534707493154,
+      "median_speed_mps": 4.815,
+      "mean_waiting_time_s": 9.699492158327109
+    },
+    {
+      "time_start_s": 170,
+      "time_end_s": 180,
+      "telemetry_records": 20847,
+      "active_vehicles": 220,
+      "mean_speed_mps": 7.159998944692282,
+      "median_speed_mps": 6.087,
+      "mean_waiting_time_s": 10.322900177483572
+    },
+    {
+      "time_start_s": 180,
+      "time_end_s": 190,
+      "telemetry_records": 22198,
+      "active_vehicles": 230,
+      "mean_speed_mps": 6.526131363185873,
+      "median_speed_mps": 4.223000000000001,
+      "mean_waiting_time_s": 10.743958915217588
+    },
+    {
+      "time_start_s": 190,
+      "time_end_s": 200,
+      "telemetry_records": 23354,
+      "active_vehicles": 246,
+      "mean_speed_mps": 6.3187447974651025,
+      "median_speed_mps": 4.123,
+      "mean_waiting_time_s": 12.466755159715682
+    },
+    {
+      "time_start_s": 200,
+      "time_end_s": 210,
+      "telemetry_records": 24728,
+      "active_vehicles": 261,
+      "mean_speed_mps": 6.048445769977354,
+      "median_speed_mps": 2.9735,
+      "mean_waiting_time_s": 12.90014962795212
+    },
+    {
+      "time_start_s": 210,
+      "time_end_s": 220,
+      "telemetry_records": 25695,
+      "active_vehicles": 267,
+      "mean_speed_mps": 5.677259038723487,
+      "median_speed_mps": 2.098,
+      "mean_waiting_time_s": 12.917100603230201
+    },
+    {
+      "time_start_s": 220,
+      "time_end_s": 230,
+      "telemetry_records": 26257,
+      "active_vehicles": 276,
+      "mean_speed_mps": 5.819023727006131,
+      "median_speed_mps": 1.47,
+      "mean_waiting_time_s": 11.75439692272537
+    },
+    {
+      "time_start_s": 230,
+      "time_end_s": 240,
+      "telemetry_records": 26563,
+      "active_vehicles": 279,
+      "mean_speed_mps": 5.547393065542296,
+      "median_speed_mps": 1.717,
+      "mean_waiting_time_s": 11.091785566389337
+    },
+    {
+      "time_start_s": 240,
+      "time_end_s": 250,
+      "telemetry_records": 27678,
+      "active_vehicles": 293,
+      "mean_speed_mps": 5.034342112869427,
+      "median_speed_mps": 1.495,
+      "mean_waiting_time_s": 11.24398800491365
+    },
+    {
+      "time_start_s": 250,
+      "time_end_s": 260,
+      "telemetry_records": 28889,
+      "active_vehicles": 296,
+      "mean_speed_mps": 4.940897919623386,
+      "median_speed_mps": 1.507,
+      "mean_waiting_time_s": 8.002007684585829
+    },
+    {
+      "time_start_s": 260,
+      "time_end_s": 270,
+      "telemetry_records": 29585,
+      "active_vehicles": 302,
+      "mean_speed_mps": 4.61464005408146,
+      "median_speed_mps": 1.507,
+      "mean_waiting_time_s": 4.476893696129795
+    },
+    {
+      "time_start_s": 270,
+      "time_end_s": 280,
+      "telemetry_records": 30517,
+      "active_vehicles": 317,
+      "mean_speed_mps": 4.409326408231477,
+      "median_speed_mps": 1.508,
+      "mean_waiting_time_s": 5.2593472490742865
+    },
+    {
+      "time_start_s": 280,
+      "time_end_s": 290,
+      "telemetry_records": 31862,
+      "active_vehicles": 332,
+      "mean_speed_mps": 4.62643459293202,
+      "median_speed_mps": 1.222,
+      "mean_waiting_time_s": 6.472948967422008
+    },
+    {
+      "time_start_s": 290,
+      "time_end_s": 300,
+      "telemetry_records": 33378,
+      "active_vehicles": 345,
+      "mean_speed_mps": 4.518641740068308,
+      "median_speed_mps": 1.1965,
+      "mean_waiting_time_s": 5.734951165438313
+    },
+    {
+      "time_start_s": 300,
+      "time_end_s": 310,
+      "telemetry_records": 33735,
+      "active_vehicles": 344,
+      "mean_speed_mps": 4.660723491922336,
+      "median_speed_mps": 1.35,
+      "mean_waiting_time_s": 6.47319104787313
+    },
+    {
+      "time_start_s": 310,
+      "time_end_s": 320,
+      "telemetry_records": 34472,
+      "active_vehicles": 352,
+      "mean_speed_mps": 5.092179508006498,
+      "median_speed_mps": 2.794,
+      "mean_waiting_time_s": 7.047096194012532
+    },
+    {
+      "time_start_s": 320,
+      "time_end_s": 330,
+      "telemetry_records": 34895,
+      "active_vehicles": 361,
+      "mean_speed_mps": 4.7117571285284425,
+      "median_speed_mps": 1.949,
+      "mean_waiting_time_s": 7.497650093136553
+    },
+    {
+      "time_start_s": 330,
+      "time_end_s": 340,
+      "telemetry_records": 35924,
+      "active_vehicles": 374,
+      "mean_speed_mps": 5.039141632334929,
+      "median_speed_mps": 1.7605,
+      "mean_waiting_time_s": 9.422191292729096
+    },
+    {
+      "time_start_s": 340,
+      "time_end_s": 350,
+      "telemetry_records": 37106,
+      "active_vehicles": 383,
+      "mean_speed_mps": 4.6906081496253975,
+      "median_speed_mps": 1.343,
+      "mean_waiting_time_s": 12.467323343933595
+    },
+    {
+      "time_start_s": 350,
+      "time_end_s": 360,
+      "telemetry_records": 38347,
+      "active_vehicles": 393,
+      "mean_speed_mps": 4.666757582079432,
+      "median_speed_mps": 1.191,
+      "mean_waiting_time_s": 14.534657209168905
+    },
+    {
+      "time_start_s": 360,
+      "time_end_s": 370,
+      "telemetry_records": 38904,
+      "active_vehicles": 403,
+      "mean_speed_mps": 4.358218409418054,
+      "median_speed_mps": 0.753,
+      "mean_waiting_time_s": 16.93822229076702
+    },
+    {
+      "time_start_s": 370,
+      "time_end_s": 380,
+      "telemetry_records": 38758,
+      "active_vehicles": 401,
+      "mean_speed_mps": 3.9521589091284386,
+      "median_speed_mps": 0.282,
+      "mean_waiting_time_s": 19.75133907838382
+    },
+    {
+      "time_start_s": 380,
+      "time_end_s": 390,
+      "telemetry_records": 38222,
+      "active_vehicles": 393,
+      "mean_speed_mps": 3.9829130082151645,
+      "median_speed_mps": 0.271,
+      "mean_waiting_time_s": 22.25151221809429
+    },
+    {
+      "time_start_s": 390,
+      "time_end_s": 400,
+      "telemetry_records": 38392,
+      "active_vehicles": 399,
+      "mean_speed_mps": 4.178378412169202,
+      "median_speed_mps": 1.222,
+      "mean_waiting_time_s": 21.40086997291102
+    },
+    {
+      "time_start_s": 400,
+      "time_end_s": 410,
+      "telemetry_records": 38101,
+      "active_vehicles": 394,
+      "mean_speed_mps": 4.25663898585339,
+      "median_speed_mps": 1.502,
+      "mean_waiting_time_s": 17.456289861158496
+    },
+    {
+      "time_start_s": 410,
+      "time_end_s": 420,
+      "telemetry_records": 38442,
+      "active_vehicles": 395,
+      "mean_speed_mps": 4.6030804848863225,
+      "median_speed_mps": 1.582,
+      "mean_waiting_time_s": 13.237628115082462
+    },
+    {
+      "time_start_s": 420,
+      "time_end_s": 430,
+      "telemetry_records": 38927,
+      "active_vehicles": 401,
+      "mean_speed_mps": 4.639147481182727,
+      "median_speed_mps": 1.363,
+      "mean_waiting_time_s": 9.553484727823875
+    },
+    {
+      "time_start_s": 430,
+      "time_end_s": 440,
+      "telemetry_records": 39070,
+      "active_vehicles": 403,
+      "mean_speed_mps": 3.7926019196314305,
+      "median_speed_mps": 1.161,
+      "mean_waiting_time_s": 8.556595853596109
+    },
+    {
+      "time_start_s": 440,
+      "time_end_s": 450,
+      "telemetry_records": 39357,
+      "active_vehicles": 401,
+      "mean_speed_mps": 3.5544781614452323,
+      "median_speed_mps": 1.096,
+      "mean_waiting_time_s": 8.212561933074166
+    },
+    {
+      "time_start_s": 450,
+      "time_end_s": 460,
+      "telemetry_records": 39396,
+      "active_vehicles": 404,
+      "mean_speed_mps": 3.3020356889024267,
+      "median_speed_mps": 0.488,
+      "mean_waiting_time_s": 10.94221748400853
+    },
+    {
+      "time_start_s": 460,
+      "time_end_s": 470,
+      "telemetry_records": 39357,
+      "active_vehicles": 404,
+      "mean_speed_mps": 3.5576921767411136,
+      "median_speed_mps": 0.729,
+      "mean_waiting_time_s": 13.517511497319411
+    },
+    {
+      "time_start_s": 470,
+      "time_end_s": 480,
+      "telemetry_records": 39724,
+      "active_vehicles": 410,
+      "mean_speed_mps": 4.038785243177927,
+      "median_speed_mps": 1.171,
+      "mean_waiting_time_s": 14.654392810391702
+    },
+    {
+      "time_start_s": 480,
+      "time_end_s": 490,
+      "telemetry_records": 39906,
+      "active_vehicles": 409,
+      "mean_speed_mps": 4.039900666566432,
+      "median_speed_mps": 1.165,
+      "mean_waiting_time_s": 16.602145040845986
+    },
+    {
+      "time_start_s": 490,
+      "time_end_s": 500,
+      "telemetry_records": 39865,
+      "active_vehicles": 407,
+      "mean_speed_mps": 3.789839558509972,
+      "median_speed_mps": 0.637,
+      "mean_waiting_time_s": 18.244976796688825
+    },
+    {
+      "time_start_s": 500,
+      "time_end_s": 510,
+      "telemetry_records": 39974,
+      "active_vehicles": 410,
+      "mean_speed_mps": 3.8383907539900934,
+      "median_speed_mps": 0.25,
+      "mean_waiting_time_s": 21.66054435382999
+    },
+    {
+      "time_start_s": 510,
+      "time_end_s": 520,
+      "telemetry_records": 40141,
+      "active_vehicles": 416,
+      "mean_speed_mps": 4.021887147803991,
+      "median_speed_mps": 1.167,
+      "mean_waiting_time_s": 18.13321292444134
+    },
+    {
+      "time_start_s": 520,
+      "time_end_s": 530,
+      "telemetry_records": 40849,
+      "active_vehicles": 415,
+      "mean_speed_mps": 4.212177678768145,
+      "median_speed_mps": 1.086,
+      "mean_waiting_time_s": 18.698469974785187
+    },
+    {
+      "time_start_s": 530,
+      "time_end_s": 540,
+      "telemetry_records": 41357,
+      "active_vehicles": 426,
+      "mean_speed_mps": 3.6461757380854514,
+      "median_speed_mps": 0.252,
+      "mean_waiting_time_s": 22.241318277437916
+    },
+    {
+      "time_start_s": 540,
+      "time_end_s": 550,
+      "telemetry_records": 41508,
+      "active_vehicles": 427,
+      "mean_speed_mps": 3.298208730847066,
+      "median_speed_mps": 0.017,
+      "mean_waiting_time_s": 26.6529849667534
+    },
+    {
+      "time_start_s": 550,
+      "time_end_s": 560,
+      "telemetry_records": 41554,
+      "active_vehicles": 425,
+      "mean_speed_mps": 3.5381763247822113,
+      "median_speed_mps": 0.045,
+      "mean_waiting_time_s": 30.855924820715217
+    },
+    {
+      "time_start_s": 560,
+      "time_end_s": 570,
+      "telemetry_records": 41619,
+      "active_vehicles": 429,
+      "mean_speed_mps": 3.9003729306326442,
+      "median_speed_mps": 0.087,
+      "mean_waiting_time_s": 35.191097815901394
+    },
+    {
+      "time_start_s": 570,
+      "time_end_s": 580,
+      "telemetry_records": 41526,
+      "active_vehicles": 429,
+      "mean_speed_mps": 4.376834994942928,
+      "median_speed_mps": 1.098,
+      "mean_waiting_time_s": 38.7021865819005
+    },
+    {
+      "time_start_s": 580,
+      "time_end_s": 590,
+      "telemetry_records": 41923,
+      "active_vehicles": 433,
+      "mean_speed_mps": 4.655720559120292,
+      "median_speed_mps": 1.088,
+      "mean_waiting_time_s": 40.783515015623884
+    },
+    {
+      "time_start_s": 590,
+      "time_end_s": 600,
+      "telemetry_records": 41883,
+      "active_vehicles": 430,
+      "mean_speed_mps": 4.166012129026097,
+      "median_speed_mps": 0.068,
+      "mean_waiting_time_s": 44.67960747797436
+    },
+    {
+      "time_start_s": 600,
+      "time_end_s": 610,
+      "telemetry_records": 41785,
+      "active_vehicles": 422,
+      "mean_speed_mps": 3.7683434725379925,
+      "median_speed_mps": 0.001,
+      "mean_waiting_time_s": 48.49857604403494
+    },
+    {
+      "time_start_s": 610,
+      "time_end_s": 620,
+      "telemetry_records": 41586,
+      "active_vehicles": 421,
+      "mean_speed_mps": 3.4085243591593324,
+      "median_speed_mps": 0.007,
+      "mean_waiting_time_s": 52.91941999711441
+    },
+    {
+      "time_start_s": 620,
+      "time_end_s": 630,
+      "telemetry_records": 41334,
+      "active_vehicles": 419,
+      "mean_speed_mps": 3.301205738617119,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 57.78545023467363
+    },
+    {
+      "time_start_s": 630,
+      "time_end_s": 640,
+      "telemetry_records": 41076,
+      "active_vehicles": 416,
+      "mean_speed_mps": 3.392536225533158,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 61.22190330119779
+    },
+    {
+      "time_start_s": 640,
+      "time_end_s": 650,
+      "telemetry_records": 40520,
+      "active_vehicles": 412,
+      "mean_speed_mps": 3.1393937808489634,
+      "median_speed_mps": 0.001,
+      "mean_waiting_time_s": 63.001019249753206
+    },
+    {
+      "time_start_s": 650,
+      "time_end_s": 660,
+      "telemetry_records": 40023,
+      "active_vehicles": 403,
+      "mean_speed_mps": 2.901737750793294,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 67.8740349299153
+    },
+    {
+      "time_start_s": 660,
+      "time_end_s": 670,
+      "telemetry_records": 39493,
+      "active_vehicles": 401,
+      "mean_speed_mps": 2.530276656622693,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 73.19701972501457
+    },
+    {
+      "time_start_s": 670,
+      "time_end_s": 680,
+      "telemetry_records": 38923,
+      "active_vehicles": 393,
+      "mean_speed_mps": 2.0625836138016087,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 78.02946586850962
+    },
+    {
+      "time_start_s": 680,
+      "time_end_s": 690,
+      "telemetry_records": 37748,
+      "active_vehicles": 383,
+      "mean_speed_mps": 2.072961931757974,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 84.87585567447282
+    },
+    {
+      "time_start_s": 690,
+      "time_end_s": 700,
+      "telemetry_records": 37306,
+      "active_vehicles": 374,
+      "mean_speed_mps": 2.732366723851391,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 91.44725245268857
+    },
+    {
+      "time_start_s": 700,
+      "time_end_s": 710,
+      "telemetry_records": 36577,
+      "active_vehicles": 370,
+      "mean_speed_mps": 2.1416201438062172,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 99.53894797276976
+    },
+    {
+      "time_start_s": 710,
+      "time_end_s": 720,
+      "telemetry_records": 36126,
+      "active_vehicles": 368,
+      "mean_speed_mps": 1.9312139179538284,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 107.23229253169463
+    },
+    {
+      "time_start_s": 720,
+      "time_end_s": 730,
+      "telemetry_records": 35911,
+      "active_vehicles": 365,
+      "mean_speed_mps": 2.205781153407034,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 113.73285901255883
+    },
+    {
+      "time_start_s": 730,
+      "time_end_s": 740,
+      "telemetry_records": 35587,
+      "active_vehicles": 359,
+      "mean_speed_mps": 2.382676511085509,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 120.50045803242759
+    },
+    {
+      "time_start_s": 740,
+      "time_end_s": 750,
+      "telemetry_records": 35041,
+      "active_vehicles": 353,
+      "mean_speed_mps": 1.7976115978425276,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 127.85643389172685
+    },
+    {
+      "time_start_s": 750,
+      "time_end_s": 760,
+      "telemetry_records": 34388,
+      "active_vehicles": 348,
+      "mean_speed_mps": 1.451439949982552,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 116.72172269396302
+    },
+    {
+      "time_start_s": 760,
+      "time_end_s": 770,
+      "telemetry_records": 34124,
+      "active_vehicles": 344,
+      "mean_speed_mps": 2.3669961317547763,
+      "median_speed_mps": 0.2385,
+      "mean_waiting_time_s": 93.83242585863323
+    },
+    {
+      "time_start_s": 770,
+      "time_end_s": 780,
+      "telemetry_records": 33940,
+      "active_vehicles": 345,
+      "mean_speed_mps": 3.0010771950500885,
+      "median_speed_mps": 1.1065,
+      "mean_waiting_time_s": 73.49156157925752
+    },
+    {
+      "time_start_s": 780,
+      "time_end_s": 790,
+      "telemetry_records": 33127,
+      "active_vehicles": 341,
+      "mean_speed_mps": 3.472917288012799,
+      "median_speed_mps": 1.128,
+      "mean_waiting_time_s": 47.193102303257156
+    },
+    {
+      "time_start_s": 790,
+      "time_end_s": 800,
+      "telemetry_records": 32573,
+      "active_vehicles": 331,
+      "mean_speed_mps": 3.3474455530654224,
+      "median_speed_mps": 1.187,
+      "mean_waiting_time_s": 32.58313019985878
+    },
+    {
+      "time_start_s": 800,
+      "time_end_s": 810,
+      "telemetry_records": 32453,
+      "active_vehicles": 332,
+      "mean_speed_mps": 3.5852569253998086,
+      "median_speed_mps": 1.139,
+      "mean_waiting_time_s": 29.892709456752847
+    },
+    {
+      "time_start_s": 810,
+      "time_end_s": 820,
+      "telemetry_records": 32002,
+      "active_vehicles": 326,
+      "mean_speed_mps": 2.8929885007187046,
+      "median_speed_mps": 0.785,
+      "mean_waiting_time_s": 32.71826135866508
+    },
+    {
+      "time_start_s": 820,
+      "time_end_s": 830,
+      "telemetry_records": 31578,
+      "active_vehicles": 319,
+      "mean_speed_mps": 3.0556209386281585,
+      "median_speed_mps": 0.1005,
+      "mean_waiting_time_s": 30.703496104883147
+    },
+    {
+      "time_start_s": 830,
+      "time_end_s": 840,
+      "telemetry_records": 30815,
+      "active_vehicles": 314,
+      "mean_speed_mps": 3.658183287360052,
+      "median_speed_mps": 1.113,
+      "mean_waiting_time_s": 33.288538049651144
+    },
+    {
+      "time_start_s": 840,
+      "time_end_s": 850,
+      "telemetry_records": 29430,
+      "active_vehicles": 303,
+      "mean_speed_mps": 3.534309480122324,
+      "median_speed_mps": 0.428,
+      "mean_waiting_time_s": 37.994726469588855
+    },
+    {
+      "time_start_s": 850,
+      "time_end_s": 860,
+      "telemetry_records": 28518,
+      "active_vehicles": 289,
+      "mean_speed_mps": 3.701429062346588,
+      "median_speed_mps": 1.122,
+      "mean_waiting_time_s": 34.461270075040325
+    },
+    {
+      "time_start_s": 860,
+      "time_end_s": 870,
+      "telemetry_records": 28010,
+      "active_vehicles": 283,
+      "mean_speed_mps": 4.329270296322742,
+      "median_speed_mps": 1.189,
+      "mean_waiting_time_s": 20.428011424491253
+    },
+    {
+      "time_start_s": 870,
+      "time_end_s": 880,
+      "telemetry_records": 27092,
+      "active_vehicles": 276,
+      "mean_speed_mps": 4.37670932378562,
+      "median_speed_mps": 1.2125,
+      "mean_waiting_time_s": 9.630045769968994
+    },
+    {
+      "time_start_s": 880,
+      "time_end_s": 890,
+      "telemetry_records": 25573,
+      "active_vehicles": 266,
+      "mean_speed_mps": 4.080560825871036,
+      "median_speed_mps": 1.211,
+      "mean_waiting_time_s": 10.176443905681774
+    },
+    {
+      "time_start_s": 890,
+      "time_end_s": 900,
+      "telemetry_records": 24657,
+      "active_vehicles": 251,
+      "mean_speed_mps": 3.4988801557367073,
+      "median_speed_mps": 1.164,
+      "mean_waiting_time_s": 12.007920671614551
+    },
+    {
+      "time_start_s": 900,
+      "time_end_s": 910,
+      "telemetry_records": 23785,
+      "active_vehicles": 244,
+      "mean_speed_mps": 3.498863905822998,
+      "median_speed_mps": 1.136,
+      "mean_waiting_time_s": 12.444326256043725
+    },
+    {
+      "time_start_s": 910,
+      "time_end_s": 920,
+      "telemetry_records": 22835,
+      "active_vehicles": 234,
+      "mean_speed_mps": 2.883616728705934,
+      "median_speed_mps": 1.023,
+      "mean_waiting_time_s": 7.006380556163783
+    },
+    {
+      "time_start_s": 920,
+      "time_end_s": 930,
+      "telemetry_records": 21560,
+      "active_vehicles": 220,
+      "mean_speed_mps": 2.595487569573284,
+      "median_speed_mps": 1.144,
+      "mean_waiting_time_s": 3.203603896103896
+    },
+    {
+      "time_start_s": 930,
+      "time_end_s": 940,
+      "telemetry_records": 20513,
+      "active_vehicles": 213,
+      "mean_speed_mps": 3.216411007653683,
+      "median_speed_mps": 1.226,
+      "mean_waiting_time_s": 2.087383610393409
+    },
+    {
+      "time_start_s": 940,
+      "time_end_s": 950,
+      "telemetry_records": 19565,
+      "active_vehicles": 200,
+      "mean_speed_mps": 3.61462238691541,
+      "median_speed_mps": 1.27,
+      "mean_waiting_time_s": 2.0485152057245077
+    },
+    {
+      "time_start_s": 950,
+      "time_end_s": 960,
+      "telemetry_records": 18939,
+      "active_vehicles": 192,
+      "mean_speed_mps": 4.5979644120597705,
+      "median_speed_mps": 2.227,
+      "mean_waiting_time_s": 1.3995353503352872
+    },
+    {
+      "time_start_s": 960,
+      "time_end_s": 970,
+      "telemetry_records": 17731,
+      "active_vehicles": 185,
+      "mean_speed_mps": 4.557501945744741,
+      "median_speed_mps": 1.344,
+      "mean_waiting_time_s": 3.0827082510856694
+    },
+    {
+      "time_start_s": 970,
+      "time_end_s": 980,
+      "telemetry_records": 16915,
+      "active_vehicles": 171,
+      "mean_speed_mps": 4.598390600059119,
+      "median_speed_mps": 1.306,
+      "mean_waiting_time_s": 3.149204847768253
+    },
+    {
+      "time_start_s": 980,
+      "time_end_s": 990,
+      "telemetry_records": 15650,
+      "active_vehicles": 166,
+      "mean_speed_mps": 5.166035654952077,
+      "median_speed_mps": 3.74,
+      "mean_waiting_time_s": 2.076038338658147
+    },
+    {
+      "time_start_s": 990,
+      "time_end_s": 1000,
+      "telemetry_records": 14172,
+      "active_vehicles": 148,
+      "mean_speed_mps": 5.546445385266723,
+      "median_speed_mps": 4.24,
+      "mean_waiting_time_s": 3.1073454699407286
+    },
+    {
+      "time_start_s": 1000,
+      "time_end_s": 1010,
+      "telemetry_records": 13134,
+      "active_vehicles": 136,
+      "mean_speed_mps": 4.53625536774783,
+      "median_speed_mps": 1.272,
+      "mean_waiting_time_s": 2.853365311405512
+    },
+    {
+      "time_start_s": 1010,
+      "time_end_s": 1020,
+      "telemetry_records": 12195,
+      "active_vehicles": 127,
+      "mean_speed_mps": 4.535257646576466,
+      "median_speed_mps": 1.247,
+      "mean_waiting_time_s": 0.7855514555145551
+    },
+    {
+      "time_start_s": 1020,
+      "time_end_s": 1030,
+      "telemetry_records": 10759,
+      "active_vehicles": 115,
+      "mean_speed_mps": 5.019686773863742,
+      "median_speed_mps": 1.264,
+      "mean_waiting_time_s": 0.7676828701552189
+    },
+    {
+      "time_start_s": 1030,
+      "time_end_s": 1040,
+      "telemetry_records": 9344,
+      "active_vehicles": 99,
+      "mean_speed_mps": 4.988180543664384,
+      "median_speed_mps": 1.258,
+      "mean_waiting_time_s": 0.5660530821917809
+    },
+    {
+      "time_start_s": 1040,
+      "time_end_s": 1050,
+      "telemetry_records": 8749,
+      "active_vehicles": 90,
+      "mean_speed_mps": 5.478539833123785,
+      "median_speed_mps": 1.254,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1050,
+      "time_end_s": 1060,
+      "telemetry_records": 8153,
+      "active_vehicles": 84,
+      "mean_speed_mps": 4.376878326996198,
+      "median_speed_mps": 1.245,
+      "mean_waiting_time_s": 0.02711885195633509
+    },
+    {
+      "time_start_s": 1060,
+      "time_end_s": 1070,
+      "telemetry_records": 7950,
+      "active_vehicles": 80,
+      "mean_speed_mps": 4.378432327044025,
+      "median_speed_mps": 1.24,
+      "mean_waiting_time_s": 0.14654088050314465
+    },
+    {
+      "time_start_s": 1070,
+      "time_end_s": 1080,
+      "telemetry_records": 7379,
+      "active_vehicles": 78,
+      "mean_speed_mps": 3.326548041740073,
+      "median_speed_mps": 1.233,
+      "mean_waiting_time_s": 0.29340018972760534
+    },
+    {
+      "time_start_s": 1080,
+      "time_end_s": 1090,
+      "telemetry_records": 6922,
+      "active_vehicles": 71,
+      "mean_speed_mps": 2.8224040739670615,
+      "median_speed_mps": 1.226,
+      "mean_waiting_time_s": 0.45723779254550706
+    },
+    {
+      "time_start_s": 1090,
+      "time_end_s": 1100,
+      "telemetry_records": 6800,
+      "active_vehicles": 68,
+      "mean_speed_mps": 2.765121323529412,
+      "median_speed_mps": 1.225,
+      "mean_waiting_time_s": 0.294
+    },
+    {
+      "time_start_s": 1100,
+      "time_end_s": 1110,
+      "telemetry_records": 6747,
+      "active_vehicles": 68,
+      "mean_speed_mps": 2.841159033644583,
+      "median_speed_mps": 1.225,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1110,
+      "time_end_s": 1120,
+      "telemetry_records": 6700,
+      "active_vehicles": 67,
+      "mean_speed_mps": 2.64650119402985,
+      "median_speed_mps": 1.226,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1120,
+      "time_end_s": 1130,
+      "telemetry_records": 6700,
+      "active_vehicles": 67,
+      "mean_speed_mps": 2.724853432835821,
+      "median_speed_mps": 1.225,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1130,
+      "time_end_s": 1140,
+      "telemetry_records": 6633,
+      "active_vehicles": 67,
+      "mean_speed_mps": 2.492260967887834,
+      "median_speed_mps": 1.22,
+      "mean_waiting_time_s": 0.043434343434343436
+    },
+    {
+      "time_start_s": 1140,
+      "time_end_s": 1150,
+      "telemetry_records": 6600,
+      "active_vehicles": 66,
+      "mean_speed_mps": 2.6173619696969697,
+      "median_speed_mps": 1.223,
+      "mean_waiting_time_s": 0.0027575757575757573
+    },
+    {
+      "time_start_s": 1150,
+      "time_end_s": 1160,
+      "telemetry_records": 6451,
+      "active_vehicles": 66,
+      "mean_speed_mps": 2.621859091613703,
+      "median_speed_mps": 1.222,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1160,
+      "time_end_s": 1170,
+      "telemetry_records": 6400,
+      "active_vehicles": 64,
+      "mean_speed_mps": 2.5110796875,
+      "median_speed_mps": 1.222,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1170,
+      "time_end_s": 1180,
+      "telemetry_records": 6310,
+      "active_vehicles": 64,
+      "mean_speed_mps": 2.4496770206022185,
+      "median_speed_mps": 1.221,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1180,
+      "time_end_s": 1190,
+      "telemetry_records": 6293,
+      "active_vehicles": 63,
+      "mean_speed_mps": 2.4326977594152233,
+      "median_speed_mps": 1.22,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1190,
+      "time_end_s": 1200,
+      "telemetry_records": 6113,
+      "active_vehicles": 62,
+      "mean_speed_mps": 2.26387829216424,
+      "median_speed_mps": 1.218,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1200,
+      "time_end_s": 1210,
+      "telemetry_records": 5962,
+      "active_vehicles": 61,
+      "mean_speed_mps": 2.116490607178799,
+      "median_speed_mps": 1.218,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1210,
+      "time_end_s": 1220,
+      "telemetry_records": 5837,
+      "active_vehicles": 59,
+      "mean_speed_mps": 1.983851636114442,
+      "median_speed_mps": 1.214,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1220,
+      "time_end_s": 1230,
+      "telemetry_records": 5659,
+      "active_vehicles": 58,
+      "mean_speed_mps": 1.7714357660364022,
+      "median_speed_mps": 1.211,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1230,
+      "time_end_s": 1240,
+      "telemetry_records": 5512,
+      "active_vehicles": 56,
+      "mean_speed_mps": 1.5959493831640057,
+      "median_speed_mps": 1.208,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1240,
+      "time_end_s": 1250,
+      "telemetry_records": 5500,
+      "active_vehicles": 55,
+      "mean_speed_mps": 1.5836909090909093,
+      "median_speed_mps": 1.206,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1250,
+      "time_end_s": 1260,
+      "telemetry_records": 5500,
+      "active_vehicles": 55,
+      "mean_speed_mps": 1.6296370909090907,
+      "median_speed_mps": 1.212,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1260,
+      "time_end_s": 1270,
+      "telemetry_records": 5470,
+      "active_vehicles": 55,
+      "mean_speed_mps": 1.7200506398537476,
+      "median_speed_mps": 1.216,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1270,
+      "time_end_s": 1280,
+      "telemetry_records": 5400,
+      "active_vehicles": 54,
+      "mean_speed_mps": 1.769653333333333,
+      "median_speed_mps": 1.2165,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1280,
+      "time_end_s": 1290,
+      "telemetry_records": 5400,
+      "active_vehicles": 54,
+      "mean_speed_mps": 1.8045683333333333,
+      "median_speed_mps": 1.217,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1290,
+      "time_end_s": 1300,
+      "telemetry_records": 5394,
+      "active_vehicles": 54,
+      "mean_speed_mps": 1.8451831664812757,
+      "median_speed_mps": 1.216,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1300,
+      "time_end_s": 1310,
+      "telemetry_records": 5269,
+      "active_vehicles": 53,
+      "mean_speed_mps": 2.0949834883279563,
+      "median_speed_mps": 1.214,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1310,
+      "time_end_s": 1320,
+      "telemetry_records": 5118,
+      "active_vehicles": 52,
+      "mean_speed_mps": 1.948934349355217,
+      "median_speed_mps": 1.212,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1320,
+      "time_end_s": 1330,
+      "telemetry_records": 4906,
+      "active_vehicles": 50,
+      "mean_speed_mps": 1.6001259682022013,
+      "median_speed_mps": 1.208,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1330,
+      "time_end_s": 1340,
+      "telemetry_records": 4900,
+      "active_vehicles": 49,
+      "mean_speed_mps": 1.3458700000000001,
+      "median_speed_mps": 1.205,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1340,
+      "time_end_s": 1350,
+      "telemetry_records": 4900,
+      "active_vehicles": 49,
+      "mean_speed_mps": 1.388292244897959,
+      "median_speed_mps": 1.208,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1350,
+      "time_end_s": 1360,
+      "telemetry_records": 4900,
+      "active_vehicles": 49,
+      "mean_speed_mps": 1.6846920408163266,
+      "median_speed_mps": 1.219,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1360,
+      "time_end_s": 1370,
+      "telemetry_records": 4900,
+      "active_vehicles": 49,
+      "mean_speed_mps": 1.809022244897959,
+      "median_speed_mps": 1.219,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1370,
+      "time_end_s": 1380,
+      "telemetry_records": 4900,
+      "active_vehicles": 49,
+      "mean_speed_mps": 1.85376,
+      "median_speed_mps": 1.221,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1380,
+      "time_end_s": 1390,
+      "telemetry_records": 4900,
+      "active_vehicles": 49,
+      "mean_speed_mps": 2.1487502040816326,
+      "median_speed_mps": 1.2195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1390,
+      "time_end_s": 1400,
+      "telemetry_records": 4812,
+      "active_vehicles": 49,
+      "mean_speed_mps": 1.7983268911055696,
+      "median_speed_mps": 1.217,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1400,
+      "time_end_s": 1410,
+      "telemetry_records": 4800,
+      "active_vehicles": 48,
+      "mean_speed_mps": 1.5721193750000002,
+      "median_speed_mps": 1.216,
+      "mean_waiting_time_s": 0.051770833333333335
+    },
+    {
+      "time_start_s": 1410,
+      "time_end_s": 1420,
+      "telemetry_records": 4748,
+      "active_vehicles": 48,
+      "mean_speed_mps": 1.6975212721145745,
+      "median_speed_mps": 1.218,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1420,
+      "time_end_s": 1430,
+      "telemetry_records": 4535,
+      "active_vehicles": 47,
+      "mean_speed_mps": 1.7282337375964718,
+      "median_speed_mps": 1.216,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1430,
+      "time_end_s": 1440,
+      "telemetry_records": 4500,
+      "active_vehicles": 45,
+      "mean_speed_mps": 1.572776,
+      "median_speed_mps": 1.213,
+      "mean_waiting_time_s": 0.00046666666666666666
+    },
+    {
+      "time_start_s": 1440,
+      "time_end_s": 1450,
+      "telemetry_records": 4500,
+      "active_vehicles": 45,
+      "mean_speed_mps": 1.2965295555555556,
+      "median_speed_mps": 1.212,
+      "mean_waiting_time_s": 0.12555555555555556
+    },
+    {
+      "time_start_s": 1450,
+      "time_end_s": 1460,
+      "telemetry_records": 4500,
+      "active_vehicles": 45,
+      "mean_speed_mps": 1.3794177777777779,
+      "median_speed_mps": 1.212,
+      "mean_waiting_time_s": 0.18571111111111113
+    },
+    {
+      "time_start_s": 1460,
+      "time_end_s": 1470,
+      "telemetry_records": 4500,
+      "active_vehicles": 45,
+      "mean_speed_mps": 1.6883337777777778,
+      "median_speed_mps": 1.214,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1470,
+      "time_end_s": 1480,
+      "telemetry_records": 4500,
+      "active_vehicles": 45,
+      "mean_speed_mps": 1.7560466666666668,
+      "median_speed_mps": 1.222,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1480,
+      "time_end_s": 1490,
+      "telemetry_records": 4367,
+      "active_vehicles": 45,
+      "mean_speed_mps": 1.7280909090909091,
+      "median_speed_mps": 1.238,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1490,
+      "time_end_s": 1500,
+      "telemetry_records": 4233,
+      "active_vehicles": 43,
+      "mean_speed_mps": 2.0273026222537207,
+      "median_speed_mps": 1.238,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1500,
+      "time_end_s": 1510,
+      "telemetry_records": 4119,
+      "active_vehicles": 42,
+      "mean_speed_mps": 2.3457742170429716,
+      "median_speed_mps": 1.247,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1510,
+      "time_end_s": 1520,
+      "telemetry_records": 4020,
+      "active_vehicles": 41,
+      "mean_speed_mps": 2.4384786069651745,
+      "median_speed_mps": 1.247,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1520,
+      "time_end_s": 1530,
+      "telemetry_records": 4000,
+      "active_vehicles": 40,
+      "mean_speed_mps": 2.4747815,
+      "median_speed_mps": 1.245,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1530,
+      "time_end_s": 1540,
+      "telemetry_records": 3986,
+      "active_vehicles": 40,
+      "mean_speed_mps": 2.4539425489212245,
+      "median_speed_mps": 1.252,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1540,
+      "time_end_s": 1550,
+      "telemetry_records": 3848,
+      "active_vehicles": 39,
+      "mean_speed_mps": 2.697242203742204,
+      "median_speed_mps": 1.254,
+      "mean_waiting_time_s": 0.04256756756756756
+    },
+    {
+      "time_start_s": 1550,
+      "time_end_s": 1560,
+      "telemetry_records": 3733,
+      "active_vehicles": 38,
+      "mean_speed_mps": 2.0186670238414144,
+      "median_speed_mps": 1.238,
+      "mean_waiting_time_s": 0.534851326011251
+    },
+    {
+      "time_start_s": 1560,
+      "time_end_s": 1570,
+      "telemetry_records": 3700,
+      "active_vehicles": 37,
+      "mean_speed_mps": 1.4583864864864864,
+      "median_speed_mps": 1.225,
+      "mean_waiting_time_s": 1.6286756756756757
+    },
+    {
+      "time_start_s": 1570,
+      "time_end_s": 1580,
+      "telemetry_records": 3656,
+      "active_vehicles": 37,
+      "mean_speed_mps": 2.2248416301969365,
+      "median_speed_mps": 1.243,
+      "mean_waiting_time_s": 0.21460612691466083
+    },
+    {
+      "time_start_s": 1580,
+      "time_end_s": 1590,
+      "telemetry_records": 3514,
+      "active_vehicles": 36,
+      "mean_speed_mps": 2.8720469550369954,
+      "median_speed_mps": 1.264,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1590,
+      "time_end_s": 1600,
+      "telemetry_records": 3365,
+      "active_vehicles": 34,
+      "mean_speed_mps": 3.17314323922734,
+      "median_speed_mps": 1.284,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1600,
+      "time_end_s": 1610,
+      "telemetry_records": 3224,
+      "active_vehicles": 33,
+      "mean_speed_mps": 3.5434016749379653,
+      "median_speed_mps": 1.37,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1610,
+      "time_end_s": 1620,
+      "telemetry_records": 2979,
+      "active_vehicles": 31,
+      "mean_speed_mps": 4.3790043638804965,
+      "median_speed_mps": 1.435,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1620,
+      "time_end_s": 1630,
+      "telemetry_records": 2505,
+      "active_vehicles": 27,
+      "mean_speed_mps": 4.386177644710579,
+      "median_speed_mps": 1.363,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1630,
+      "time_end_s": 1640,
+      "telemetry_records": 2200,
+      "active_vehicles": 22,
+      "mean_speed_mps": 2.658657272727273,
+      "median_speed_mps": 1.338,
+      "mean_waiting_time_s": 0.019545454545454543
+    },
+    {
+      "time_start_s": 1640,
+      "time_end_s": 1650,
+      "telemetry_records": 2033,
+      "active_vehicles": 22,
+      "mean_speed_mps": 3.0539901623216923,
+      "median_speed_mps": 1.334,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1650,
+      "time_end_s": 1660,
+      "telemetry_records": 1813,
+      "active_vehicles": 19,
+      "mean_speed_mps": 1.7451836734693877,
+      "median_speed_mps": 1.293,
+      "mean_waiting_time_s": 0.1969111969111969
+    },
+    {
+      "time_start_s": 1660,
+      "time_end_s": 1670,
+      "telemetry_records": 1800,
+      "active_vehicles": 18,
+      "mean_speed_mps": 1.691673888888889,
+      "median_speed_mps": 1.283,
+      "mean_waiting_time_s": 0.7472222222222222
+    },
+    {
+      "time_start_s": 1670,
+      "time_end_s": 1680,
+      "telemetry_records": 1792,
+      "active_vehicles": 18,
+      "mean_speed_mps": 1.4429135044642858,
+      "median_speed_mps": 1.259,
+      "mean_waiting_time_s": 0.6911830357142856
+    },
+    {
+      "time_start_s": 1680,
+      "time_end_s": 1690,
+      "telemetry_records": 1700,
+      "active_vehicles": 17,
+      "mean_speed_mps": 1.1360076470588234,
+      "median_speed_mps": 1.238,
+      "mean_waiting_time_s": 1.011764705882353
+    },
+    {
+      "time_start_s": 1690,
+      "time_end_s": 1700,
+      "telemetry_records": 1700,
+      "active_vehicles": 17,
+      "mean_speed_mps": 2.067265294117647,
+      "median_speed_mps": 1.2934999999999999,
+      "mean_waiting_time_s": 0.03705882352941176
+    },
+    {
+      "time_start_s": 1700,
+      "time_end_s": 1710,
+      "telemetry_records": 1700,
+      "active_vehicles": 17,
+      "mean_speed_mps": 2.1304276470588235,
+      "median_speed_mps": 1.2974999999999999,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1710,
+      "time_end_s": 1720,
+      "telemetry_records": 1700,
+      "active_vehicles": 17,
+      "mean_speed_mps": 2.1124758823529413,
+      "median_speed_mps": 1.302,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1720,
+      "time_end_s": 1730,
+      "telemetry_records": 1529,
+      "active_vehicles": 17,
+      "mean_speed_mps": 1.4245546108567693,
+      "median_speed_mps": 1.271,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1730,
+      "time_end_s": 1740,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2858213333333333,
+      "median_speed_mps": 1.2605,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1740,
+      "time_end_s": 1750,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2869946666666665,
+      "median_speed_mps": 1.262,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1750,
+      "time_end_s": 1760,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2869353333333333,
+      "median_speed_mps": 1.2654999999999998,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1760,
+      "time_end_s": 1770,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.28711,
+      "median_speed_mps": 1.2635,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1770,
+      "time_end_s": 1780,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2857693333333333,
+      "median_speed_mps": 1.263,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1780,
+      "time_end_s": 1790,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2878966666666665,
+      "median_speed_mps": 1.268,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1790,
+      "time_end_s": 1800,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.287108,
+      "median_speed_mps": 1.2654999999999998,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1800,
+      "time_end_s": 1810,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2864593333333332,
+      "median_speed_mps": 1.265,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1810,
+      "time_end_s": 1820,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2870020000000002,
+      "median_speed_mps": 1.2654999999999998,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1820,
+      "time_end_s": 1830,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2872553333333332,
+      "median_speed_mps": 1.267,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1830,
+      "time_end_s": 1840,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.286142,
+      "median_speed_mps": 1.263,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1840,
+      "time_end_s": 1850,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.28788,
+      "median_speed_mps": 1.2665,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1850,
+      "time_end_s": 1860,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2874966666666667,
+      "median_speed_mps": 1.264,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1860,
+      "time_end_s": 1870,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2854086666666666,
+      "median_speed_mps": 1.264,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1870,
+      "time_end_s": 1880,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2870106666666667,
+      "median_speed_mps": 1.262,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1880,
+      "time_end_s": 1890,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2876393333333331,
+      "median_speed_mps": 1.265,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1890,
+      "time_end_s": 1900,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2865653333333333,
+      "median_speed_mps": 1.263,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1900,
+      "time_end_s": 1910,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2863553333333333,
+      "median_speed_mps": 1.2614999999999998,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1910,
+      "time_end_s": 1920,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2870326666666667,
+      "median_speed_mps": 1.2654999999999998,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1920,
+      "time_end_s": 1930,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2884766666666667,
+      "median_speed_mps": 1.2694999999999999,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1930,
+      "time_end_s": 1940,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2882520000000002,
+      "median_speed_mps": 1.263,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1940,
+      "time_end_s": 1950,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2862586666666667,
+      "median_speed_mps": 1.267,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1950,
+      "time_end_s": 1960,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2862853333333335,
+      "median_speed_mps": 1.2614999999999998,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1960,
+      "time_end_s": 1970,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2869933333333334,
+      "median_speed_mps": 1.264,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1970,
+      "time_end_s": 1980,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.286542,
+      "median_speed_mps": 1.267,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1980,
+      "time_end_s": 1990,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2869733333333333,
+      "median_speed_mps": 1.266,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 1990,
+      "time_end_s": 2000,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2867013333333333,
+      "median_speed_mps": 1.2645,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2000,
+      "time_end_s": 2010,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2879353333333334,
+      "median_speed_mps": 1.2635,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2010,
+      "time_end_s": 2020,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2874533333333331,
+      "median_speed_mps": 1.268,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2020,
+      "time_end_s": 2030,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.286646,
+      "median_speed_mps": 1.26,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2030,
+      "time_end_s": 2040,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.285916,
+      "median_speed_mps": 1.265,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2040,
+      "time_end_s": 2050,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2841726666666666,
+      "median_speed_mps": 1.265,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2050,
+      "time_end_s": 2060,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2484813333333333,
+      "median_speed_mps": 1.221,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2060,
+      "time_end_s": 2070,
+      "telemetry_records": 1500,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.239242,
+      "median_speed_mps": 1.209,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2070,
+      "time_end_s": 2080,
+      "telemetry_records": 1448,
+      "active_vehicles": 15,
+      "mean_speed_mps": 1.2364164364640884,
+      "median_speed_mps": 1.208,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2080,
+      "time_end_s": 2090,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.234897857142857,
+      "median_speed_mps": 1.208,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2090,
+      "time_end_s": 2100,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2331921428571428,
+      "median_speed_mps": 1.206,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2100,
+      "time_end_s": 2110,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.233345,
+      "median_speed_mps": 1.205,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2110,
+      "time_end_s": 2120,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2336392857142857,
+      "median_speed_mps": 1.207,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2120,
+      "time_end_s": 2130,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2325228571428573,
+      "median_speed_mps": 1.205,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2130,
+      "time_end_s": 2140,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.232837857142857,
+      "median_speed_mps": 1.205,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2140,
+      "time_end_s": 2150,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2337157142857142,
+      "median_speed_mps": 1.207,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2150,
+      "time_end_s": 2160,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2348957142857142,
+      "median_speed_mps": 1.208,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2160,
+      "time_end_s": 2170,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2340735714285713,
+      "median_speed_mps": 1.2065000000000001,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2170,
+      "time_end_s": 2180,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.233812857142857,
+      "median_speed_mps": 1.207,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2180,
+      "time_end_s": 2190,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2348785714285713,
+      "median_speed_mps": 1.21,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2190,
+      "time_end_s": 2200,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2349914285714285,
+      "median_speed_mps": 1.209,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2200,
+      "time_end_s": 2210,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.233782857142857,
+      "median_speed_mps": 1.207,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2210,
+      "time_end_s": 2220,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2196928571428571,
+      "median_speed_mps": 1.202,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2220,
+      "time_end_s": 2230,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.217635,
+      "median_speed_mps": 1.202,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2230,
+      "time_end_s": 2240,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.21594,
+      "median_speed_mps": 1.2035,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2240,
+      "time_end_s": 2250,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.208935,
+      "median_speed_mps": 1.199,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2250,
+      "time_end_s": 2260,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2081085714285715,
+      "median_speed_mps": 1.198,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2260,
+      "time_end_s": 2270,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2069257142857142,
+      "median_speed_mps": 1.197,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2270,
+      "time_end_s": 2280,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2075235714285713,
+      "median_speed_mps": 1.1975,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2280,
+      "time_end_s": 2290,
+      "telemetry_records": 1400,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2083557142857142,
+      "median_speed_mps": 1.199,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2290,
+      "time_end_s": 2300,
+      "telemetry_records": 1315,
+      "active_vehicles": 14,
+      "mean_speed_mps": 1.2003726235741443,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2300,
+      "time_end_s": 2310,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1989661538461538,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2310,
+      "time_end_s": 2320,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1984015384615385,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2320,
+      "time_end_s": 2330,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1972730769230768,
+      "median_speed_mps": 1.1945000000000001,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2330,
+      "time_end_s": 2340,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1995476923076922,
+      "median_speed_mps": 1.197,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2340,
+      "time_end_s": 2350,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1982053846153846,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2350,
+      "time_end_s": 2360,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.197876153846154,
+      "median_speed_mps": 1.194,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2360,
+      "time_end_s": 2370,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1959615384615385,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2370,
+      "time_end_s": 2380,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1979015384615384,
+      "median_speed_mps": 1.193,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2380,
+      "time_end_s": 2390,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1998753846153847,
+      "median_speed_mps": 1.197,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2390,
+      "time_end_s": 2400,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1982292307692306,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2400,
+      "time_end_s": 2410,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.1986523076923077,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2410,
+      "time_end_s": 2420,
+      "telemetry_records": 1300,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.197063076923077,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2420,
+      "time_end_s": 2430,
+      "telemetry_records": 1248,
+      "active_vehicles": 13,
+      "mean_speed_mps": 1.202608974358974,
+      "median_speed_mps": 1.195,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2430,
+      "time_end_s": 2440,
+      "telemetry_records": 1113,
+      "active_vehicles": 12,
+      "mean_speed_mps": 1.194362084456424,
+      "median_speed_mps": 1.193,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2440,
+      "time_end_s": 2450,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.1898081818181818,
+      "median_speed_mps": 1.188,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2450,
+      "time_end_s": 2460,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.1906772727272725,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2460,
+      "time_end_s": 2470,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.191799090909091,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2470,
+      "time_end_s": 2480,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.189768181818182,
+      "median_speed_mps": 1.189,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2480,
+      "time_end_s": 2490,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.1908745454545455,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2490,
+      "time_end_s": 2500,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.1899163636363634,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2500,
+      "time_end_s": 2510,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.189002727272727,
+      "median_speed_mps": 1.189,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2510,
+      "time_end_s": 2520,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.187449090909091,
+      "median_speed_mps": 1.187,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2520,
+      "time_end_s": 2530,
+      "telemetry_records": 1100,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.19,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2530,
+      "time_end_s": 2540,
+      "telemetry_records": 1040,
+      "active_vehicles": 11,
+      "mean_speed_mps": 1.2142125,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2540,
+      "time_end_s": 2550,
+      "telemetry_records": 903,
+      "active_vehicles": 10,
+      "mean_speed_mps": 1.3394152823920265,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2550,
+      "time_end_s": 2560,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 2.125217777777778,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2560,
+      "time_end_s": 2570,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 2.5837822222222226,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2570,
+      "time_end_s": 2580,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 2.5824122222222226,
+      "median_speed_mps": 1.189,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2580,
+      "time_end_s": 2590,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 2.5014233333333333,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2590,
+      "time_end_s": 2600,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 3.4312211111111113,
+      "median_speed_mps": 1.1915,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2600,
+      "time_end_s": 2610,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 4.440067777777778,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2610,
+      "time_end_s": 2620,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 3.4316788888888894,
+      "median_speed_mps": 1.191,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2620,
+      "time_end_s": 2630,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 3.3808199999999995,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2630,
+      "time_end_s": 2640,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 4.639848888888889,
+      "median_speed_mps": 1.1865,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2640,
+      "time_end_s": 2650,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 3.2667144444444443,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2650,
+      "time_end_s": 2660,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 3.7638233333333333,
+      "median_speed_mps": 1.189,
+      "mean_waiting_time_s": 0.0023333333333333335
+    },
+    {
+      "time_start_s": 2660,
+      "time_end_s": 2670,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 4.426457777777777,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2670,
+      "time_end_s": 2680,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 7.239442222222223,
+      "median_speed_mps": 1.191,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2680,
+      "time_end_s": 2690,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 5.241588888888889,
+      "median_speed_mps": 1.192,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2690,
+      "time_end_s": 2700,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 4.0635,
+      "median_speed_mps": 1.19,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2700,
+      "time_end_s": 2710,
+      "telemetry_records": 900,
+      "active_vehicles": 9,
+      "mean_speed_mps": 7.164931111111112,
+      "median_speed_mps": 1.191,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2710,
+      "time_end_s": 2720,
+      "telemetry_records": 808,
+      "active_vehicles": 9,
+      "mean_speed_mps": 4.995365099009901,
+      "median_speed_mps": 1.2045,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2720,
+      "time_end_s": 2730,
+      "telemetry_records": 700,
+      "active_vehicles": 7,
+      "mean_speed_mps": 1.7709299999999997,
+      "median_speed_mps": 1.24,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2730,
+      "time_end_s": 2740,
+      "telemetry_records": 700,
+      "active_vehicles": 7,
+      "mean_speed_mps": 2.6682414285714287,
+      "median_speed_mps": 1.253,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2740,
+      "time_end_s": 2750,
+      "telemetry_records": 675,
+      "active_vehicles": 7,
+      "mean_speed_mps": 3.682044444444444,
+      "median_speed_mps": 4.736,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2750,
+      "time_end_s": 2760,
+      "telemetry_records": 533,
+      "active_vehicles": 6,
+      "mean_speed_mps": 4.970345215759851,
+      "median_speed_mps": 4.867,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2760,
+      "time_end_s": 2770,
+      "telemetry_records": 411,
+      "active_vehicles": 5,
+      "mean_speed_mps": 6.1809610705596105,
+      "median_speed_mps": 4.855,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2770,
+      "time_end_s": 2780,
+      "telemetry_records": 400,
+      "active_vehicles": 4,
+      "mean_speed_mps": 6.390417500000001,
+      "median_speed_mps": 4.84,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2780,
+      "time_end_s": 2790,
+      "telemetry_records": 400,
+      "active_vehicles": 4,
+      "mean_speed_mps": 9.74539,
+      "median_speed_mps": 6.117,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2790,
+      "time_end_s": 2800,
+      "telemetry_records": 400,
+      "active_vehicles": 4,
+      "mean_speed_mps": 12.310435000000002,
+      "median_speed_mps": 6.7860000000000005,
+      "mean_waiting_time_s": 1.6855000000000002
+    },
+    {
+      "time_start_s": 2800,
+      "time_end_s": 2810,
+      "telemetry_records": 400,
+      "active_vehicles": 4,
+      "mean_speed_mps": 4.88229,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 6.92775
+    },
+    {
+      "time_start_s": 2810,
+      "time_end_s": 2820,
+      "telemetry_records": 400,
+      "active_vehicles": 4,
+      "mean_speed_mps": 8.5323925,
+      "median_speed_mps": 2.0995,
+      "mean_waiting_time_s": 11.5
+    },
+    {
+      "time_start_s": 2820,
+      "time_end_s": 2830,
+      "telemetry_records": 318,
+      "active_vehicles": 4,
+      "mean_speed_mps": 9.698254716981133,
+      "median_speed_mps": 0.0,
+      "mean_waiting_time_s": 20.754716981132077
+    },
+    {
+      "time_start_s": 2830,
+      "time_end_s": 2840,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 7.500525,
+      "median_speed_mps": 7.2695,
+      "mean_waiting_time_s": 0.9265000000000001
+    },
+    {
+      "time_start_s": 2840,
+      "time_end_s": 2850,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 7.751449999999998,
+      "median_speed_mps": 7.455,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2850,
+      "time_end_s": 2860,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 7.107445,
+      "median_speed_mps": 7.2005,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2860,
+      "time_end_s": 2870,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 7.171365000000001,
+      "median_speed_mps": 7.1884999999999994,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2870,
+      "time_end_s": 2880,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 7.291065,
+      "median_speed_mps": 7.207,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2880,
+      "time_end_s": 2890,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 10.692865000000001,
+      "median_speed_mps": 10.315000000000001,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2890,
+      "time_end_s": 2900,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 16.11533,
+      "median_speed_mps": 14.969000000000001,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2900,
+      "time_end_s": 2910,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 24.68891,
+      "median_speed_mps": 24.2335,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2910,
+      "time_end_s": 2920,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 19.474555,
+      "median_speed_mps": 24.118499999999997,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2920,
+      "time_end_s": 2930,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 9.261555000000001,
+      "median_speed_mps": 7.8835,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2930,
+      "time_end_s": 2940,
+      "telemetry_records": 200,
+      "active_vehicles": 2,
+      "mean_speed_mps": 23.47455,
+      "median_speed_mps": 24.174999999999997,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2940,
+      "time_end_s": 2950,
+      "telemetry_records": 198,
+      "active_vehicles": 2,
+      "mean_speed_mps": 25.548111111111112,
+      "median_speed_mps": 25.733,
+      "mean_waiting_time_s": 0.0
+    },
+    {
+      "time_start_s": 2950,
+      "time_end_s": 2960,
+      "telemetry_records": 10,
+      "active_vehicles": 1,
+      "mean_speed_mps": 27.5332,
+      "median_speed_mps": 27.535,
+      "mean_waiting_time_s": 0.0
+    }
+  ]
+}
